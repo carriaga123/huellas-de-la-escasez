@@ -1,0 +1,33 @@
+{
+  "archivo": "hund_subsidencia_2022.png",
+  "src": "EPSG:6372",
+  "ancho_px": 1069,
+  "alto_px": 1081,
+  "resolucion_m": 50,
+  "extension_6372": {
+    "xmin": 2784904.3323612725,
+    "ymin": 797543.985513839,
+    "xmax": 2838394.3323612725,
+    "ymax": 851633.985513839
+  },
+  "esquinas_4326_lonlat": {
+    "sup_izq": [
+      -99.274803,
+      19.639825
+    ],
+    "sup_der": [
+      -98.763315,
+      19.629751
+    ],
+    "inf_der": [
+      -98.774947,
+      19.139842
+    ],
+    "inf_izq": [
+      -99.284598,
+      19.149874
+    ]
+  },
+  "estilo": "ds_hundimiento (subsidencia_hundimiento.qml)",
+  "fuente": "INEGI, Detección de zonas de subsidencia 2022 (Sentinel-1)"
+}

@@ -1,0 +1,475 @@
+/* Layout de las pantallas. Colores, tipografías y trazos vienen de tokens.css (= Figma). */
+*{box-sizing:border-box}
+p,h1,h2,h3{margin:0}
+html,body{margin:0;color:var(--texto-tinta);font-family:'Archivo',system-ui,sans-serif;
+  background-color:var(--fondo-hundida)}
+.tinta{color:var(--texto-tinta)} .media{color:var(--texto-tinta-media)} .dato{color:var(--dato-principal)}
+
+.spacer{height:100vh;height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
+
+/* La pantalla mide el alto de la ventana; dentro, un lienzo de 1600×960 (igual que Figma) escalado */
+.screen{height:100vh;height:100dvh;position:relative;overflow:hidden}
+.frame{position:absolute;left:50%;top:50%;width:1600px;height:960px;
+  transform:translate(-50%,-50%) scale(var(--s,1));transform-origin:center}
+
+/* Columna de texto: x 80, ancho 586 (retícula de 12 col). La "top" de cada bloque va en el HTML, igual que en Figma */
+.abs{position:absolute;left:80px;width:586px}
+.pie{margin-top:0}
+.lead01 p+p{margin-top:30px}
+.lead05 p{margin:0}.lead05 p+p{margin-top:30px}   /* lead de la 05: dos párrafos con una línea en blanco */   /* párrafos del lead de la P01: una línea en blanco, como en Figma */
+
+/* Mapa: x 812, y 93, 708×773 */
+.mapbox{position:absolute;left:812px;top:93px;width:708px;height:773px;overflow:hidden;touch-action:pan-y}
+.mapbox>svg,.mapbox>canvas{position:absolute;inset:0;width:708px;height:773px}
+#puntos{pointer-events:none}
+/* bordes del mapa difuminados para que no se vea el corte del recuadro */
+#base,#puntos,#top{
+  -webkit-mask-image:linear-gradient(to right,transparent,#000 48px,#000 calc(100% - 48px),transparent),linear-gradient(to bottom,transparent,#000 48px,#000 calc(100% - 48px),transparent);
+  -webkit-mask-composite:source-in;
+  mask-image:linear-gradient(to right,transparent,#000 48px,#000 calc(100% - 48px),transparent),linear-gradient(to bottom,transparent,#000 48px,#000 calc(100% - 48px),transparent);
+  mask-composite:intersect}
+.over{pointer-events:none;overflow:visible}
+#top{pointer-events:none}
+/* encima de hexágonos y gotas: límites estatales y Neza con doble borde */
+.estado{fill:none;stroke:var(--mapa-limite);stroke-width:1.25px;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+.neza-halo{fill:none;stroke:#ffffff;stroke-width:6px;vector-effect:non-scaling-stroke;stroke-linejoin:round}   /* borde blanco por fuera */
+.neza-borde{fill:none;stroke:var(--fondo-fuerte);stroke-width:1.5px;vector-effect:non-scaling-stroke;stroke-linejoin:round} /* #0b2f6b */
+/* mapa base en teselas (MapTiler). multiply lo funde con el fondo #eceff3 */
+.teselas image{opacity:var(--mapa-base-opacidad);mix-blend-mode:multiply}
+.atribucion{position:absolute;right:64px;bottom:12px;font:400 10px/14px 'IBM Plex Mono',monospace;color:var(--texto-tinta-media)}
+.atribucion a{color:inherit;text-decoration:none}
+.base.nav{cursor:grab}.base.nav:active{cursor:grabbing}
+
+.mun{fill:transparent;stroke:var(--linea-suave);stroke-width:var(--trazo-limite);vector-effect:non-scaling-stroke}
+.mun.on{fill:var(--densidad-2);fill-opacity:.6} /* hover: #a9c4ea */
+.mun.neza{stroke:var(--fondo-fuerte); /* #0b2f6b */ stroke-width:var(--trazo-neza)}
+.esq{fill:none;stroke:var(--texto-tinta);stroke-width:var(--trazo-marca);stroke-linecap:square}
+.codo{fill:none;stroke:var(--texto-tinta);stroke-width:var(--trazo-codo)}
+.codo-txt{font:500 12px/16px 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;fill:var(--texto-tinta)}
+
+/* Controles del mapa */
+.zoomui{position:absolute;right:12px;bottom:12px;display:flex;flex-direction:column;gap:var(--espacio-1);opacity:0;pointer-events:none;transition:opacity .3s}
+.zoomui.on{opacity:1;pointer-events:auto}
+.zoomui button{min-width:44px;height:36px;padding:0 10px;border:1px solid var(--linea-suave);background:var(--fondo-elevada);color:var(--texto-tinta);
+  border-radius:var(--radio-2);font:500 12px/16px 'IBM Plex Mono',monospace;letter-spacing:.04em;cursor:pointer}
+.zoomui button[data-z="in"],.zoomui button[data-z="out"]{font-size:18px}
+.zoomui button:hover{border-color:var(--dato-principal);color:var(--dato-principal)}
+.zoomui button:focus-visible{outline:2px solid var(--dato-principal);outline-offset:2px}
+.zoomhint{position:absolute;left:12px;bottom:12px;font:400 11px/14px 'IBM Plex Mono',monospace;color:var(--texto-tinta-media);
+  background:rgba(236,239,243,.92);padding:4px 8px;border-radius:var(--radio-1);opacity:0;transition:opacity .3s}
+.zoomhint.on{opacity:1}
+
+/* Tooltip */
+.tip{position:absolute;pointer-events:none;background:var(--fondo-elevada);border:1px solid var(--linea-suave);
+  border-radius:var(--radio-2);padding:10px 12px;font:400 14px/21px 'Archivo',sans-serif;max-width:260px;opacity:0;transition:opacity .12s;
+  box-shadow:0 4px 16px rgba(27,36,48,.08);z-index:5}
+.tip b{display:block;font-weight:600}
+.tip-num{font:400 20px/24px 'Archivo Black','Archivo',sans-serif;color:var(--dato-principal);margin-right:4px}
+.tip small{display:block;font:400 11px/14px 'IBM Plex Mono',monospace;color:var(--texto-tinta-media)}
+
+/* Referencia de Figma encima (tecla R). Exporta el frame como PNG 1x a ref/p01.png */
+.ref{position:absolute;inset:0;width:1600px;height:960px;opacity:.5;pointer-events:none;z-index:10;mix-blend-mode:difference}
+
+/* Leyenda de la malla hexagonal */
+.leyenda{position:absolute;left:12px;top:12px;background:rgba(236,239,243,.92);padding:8px 10px;border-radius:var(--radio-2);opacity:0;pointer-events:none}
+.leg-row{display:flex;gap:10px;margin-top:6px;font:400 11px/14px 'IBM Plex Mono',monospace;color:var(--texto-tinta-media)}
+.leg-row span{display:flex;align-items:center;gap:4px}
+.leg-row i{display:inline-block;width:14px;height:12px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+
+/* Cifras tipo rodillo: cada dígito es una ventana de 1 línea que deja ver una tira 0–9 */
+.rodillo{display:flex;align-items:flex-start;height:1em;line-height:1em;overflow:hidden;font-variant-numeric:tabular-nums}
+.rodillo .col{display:inline-block;height:1em;overflow:hidden}
+.rodillo .tira{display:flex;flex-direction:column}
+.rodillo .tira span,.rodillo .sep{display:block;height:1em;line-height:1em}
+
+
+/* ============ Pantalla 00 · Portada (Figma: "00 · Portada · variante Lago") ============ */
+/* Capa encima de la P01 (misma sección fijada). Al disolverse deja ver el mapa de abajo */
+.portada-capa{position:absolute;inset:0;z-index:30;overflow:hidden;color:var(--texto-sobre-fuerte)}
+/* El degradado cubre toda la ventana (no sólo el lienzo) para que no queden franjas a los lados */
+/* onda del degradado al pasar el cursor: el contenedor se "esferiza" hacia el cursor y el filtro ondula la imagen */
+.fondo-onda{position:absolute;inset:-4%;will-change:transform;filter:url(#onda00)}
+.filtros00{position:absolute;width:0;height:0;overflow:hidden}
+.portada-fondo{position:absolute;inset:0;background:var(--fondo-fuerte) url(../img/portada_gradiente.jpg) left center/cover no-repeat;transform-origin:35% 50%;will-change:transform}
+.portada-capa .lago-svg{position:absolute;left:0;top:0;width:1600px;height:960px;overflow:visible}
+#zmvmContorno{fill:none;stroke:#fff;stroke-opacity:.2;stroke-width:.75;stroke-linejoin:round}
+#nezaContorno{fill:#fff;fill-opacity:.28;stroke:#fff;stroke-width:1.75;stroke-linejoin:round}
+.portada-capa .etiqueta-lago{position:absolute;left:1012px;top:906px;color:var(--fondo-fuerte);opacity:.85;white-space:nowrap}
+/* Posiciones de Figma: x 120 */
+.portada-capa .eyebrow{position:absolute;left:120px;top:96px}
+.portada-capa .titulo{position:absolute;left:120px;top:311px;width:900px;margin:0}
+.portada-capa .titulo .ln{display:block;white-space:nowrap;overflow:hidden;padding-bottom:.06em;margin-bottom:-.06em}
+.portada-capa .titulo .ln>span{display:block}
+.portada-capa .subtitulo{position:absolute;left:120px;top:611px;width:620px}
+.portada-capa .scroll-cta{position:absolute;left:120px;top:711px;display:flex;align-items:center;gap:12px;color:inherit;text-decoration:none}
+.portada-capa .scroll-cta .linea{display:block;width:64px;height:1px;background:currentColor;transform-origin:left center}
+.portada-capa .scroll-cta:hover .linea{width:80px;transition:width .3s}
+.portada-capa .scroll-cta:focus-visible{outline:2px solid #fff;outline-offset:6px}
+
+/* ============ Pantalla 02d · Bivariado-transicion (Figma 59:23) ============ */
+/* El lienzo de la P01 se puede correr a la izquierda con --dx (lo anima p02.js) */
+#p01 > .frame{transform:translate(calc(-50% + var(--dx, 0px)),-50%) scale(var(--s,1))}
+.capa-p02{position:absolute;inset:0;z-index:25;overflow:hidden;visibility:hidden;color:var(--texto-sobre-fuerte)}
+/* Fondo: "variante_1" volteada verticalmente, como en Figma; cubre toda la ventana */
+.p02-fondo{position:absolute;inset:0;background:var(--fondo-superficie) url(../img/fondo_variante_1.jpg) center/cover no-repeat;transform:scaleY(-1)}
+.capa-p02 .textura{position:absolute;left:308px;top:-170px;width:985px;height:1300px;opacity:.35}
+.capa-p02 .textura path{fill:none;stroke:#fff;stroke-width:1.25;stroke-linejoin:round}
+.capa-p02 .bloque-13{position:absolute;left:462px;top:372px;width:677px;text-align:center}
+.capa-p02 .cifra-13{display:block;font-size:128px;line-height:112px;letter-spacing:-.02em;color:#fff}
+.capa-p02 .pie-13{margin-top:16px;color:#fff}
+.capa-p02 .pista{position:absolute;left:80px;top:834px}
+
+/* ---------- 02f · Bivariado (capa encima de la 02d) ---------- */
+.capa-p02f{position:absolute;inset:0;z-index:26;overflow:hidden;visibility:hidden;background:var(--fondo-superficie)}
+.mapbox02f{position:absolute;left:812px;top:93px;width:708px;height:773px;overflow:hidden;touch-action:pan-y}   /* recorte limpio */
+.mapa02f{position:absolute;inset:0;width:708px;height:773px}
+.mapa02f.nav{cursor:grab}.mapa02f.nav:active{cursor:grabbing}
+.zoomhint02f{top:12px;bottom:auto}   /* arriba: abajo a la izquierda está la leyenda */
+.mapa02f path{vector-effect:non-scaling-stroke;stroke-linejoin:round}
+.mapa02f .ageb-c,.mapa02f .ageb-sin{fill:none;stroke:#c3cad5;stroke-width:.35px}
+.mapa02f .mun02f{fill:none;stroke:var(--linea-suave);stroke-width:var(--trazo-limite)}
+.mapa02f .neza02f-halo{fill:none;stroke:#fff;stroke-width:5px}
+.mapa02f .neza02f{fill:none;stroke:var(--fondo-fuerte);stroke-width:var(--trazo-neza)}
+/* Leyenda: x 824, y 724, 340×130 (Figma) */
+.ley02f{position:absolute;left:824px;top:724px;width:340px;height:130px;background:rgba(255,255,255,.7)}   /* blanco al 70 %: se lee sobre el mapa con zoom */
+.ley02f-caja button{position:absolute;width:24px;height:24px;border:1px solid #c3cad5;box-sizing:border-box;padding:0;margin:0;background:transparent;cursor:default;appearance:none;-webkit-appearance:none}
+.ley02f.interactivo .ley02f-caja button{cursor:pointer}
+.ley02f.interactivo .ley02f-caja button:hover{outline:2px solid var(--texto-tinta);outline-offset:1px}
+.ley02f-caja button:focus-visible{outline:2px solid var(--dato-principal);outline-offset:1px}
+.ley02f-caja button[aria-pressed="true"]{outline:2px solid var(--texto-tinta);outline-offset:1px}
+/* icono de clic: parpadea al habilitarse la leyenda y se queda tenue hasta el primer clic */
+.ley02f-clic{position:absolute;left:66px;top:50px;width:22px;height:32px;pointer-events:none;visibility:hidden;opacity:0}
+.ley02f-x{position:absolute;left:36px;top:98px;white-space:nowrap}
+.ley02f-y{position:absolute;left:10px;top:90px;white-space:nowrap;transform:rotate(-90deg);transform-origin:0 0}
+.ley02f-nota{position:absolute;left:122px;top:14px;width:218px}
+/* Resplandor 02d → 02f: nace en la esquina inferior derecha (donde la 02d ya es durazno) y cubre la pantalla */
+.resplandor02f{--r:0px;position:absolute;inset:0;z-index:27;pointer-events:none;visibility:hidden;
+  background:radial-gradient(circle var(--r) at 100% 100%,var(--fondo-superficie) 0%,var(--fondo-superficie) 42%,#fff3e8 55%,rgba(255,226,200,.55) 72%,rgba(255,226,200,0) 100%)}
+
+/* ---------- 03 · Comercio de barrio (capa encima de la 02f y del resplandor) ---------- */
+.capa-p03{position:absolute;inset:0;z-index:28;overflow:hidden;visibility:hidden}   /* transparente: la 02f se ve debajo mientras sube su texto */
+.capa-p03 .fuente03 b{font-weight:500}
+.mapbox03{--abre:0px;position:absolute;left:812px;top:93px;width:708px;height:773px;overflow:visible;clip-path:inset(var(--abre));touch-action:pan-y;background:var(--fondo-superficie)}   /* --abre < 0 agranda el recorte (salida a la 05) */
+.mapa03{position:absolute;inset:0;width:708px;height:773px;overflow:visible}
+.mapa03.nav{cursor:grab}.mapa03.nav:active{cursor:grabbing}
+.mapa03 .hex03-on{fill:none;stroke:var(--texto-tinta);stroke-width:1.5px}
+.mapa03 path{fill:none;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+
+.mapa03 .mun03{stroke:var(--linea-suave);stroke-width:.6px}
+.mapa03 .est03{stroke:var(--linea-fuerte);stroke-width:.8px}
+
+.mapa03 .neza03-halo{stroke:#fff;stroke-width:4px}
+.mapa03 .neza03{stroke:var(--fondo-fuerte);stroke-width:var(--trazo-neza)}
+/* rampa de la 03: purificadoras por cada 100 negocios de barrio */
+.mapa03 .hex03{stroke:#fff;stroke-width:.3px}
+.mapa03 .hex03.c0{fill:none;stroke:var(--linea-suave);stroke-width:.35px}
+.mapa03 .c1{fill:#eceff3}.mapa03 .c2{fill:#c9d9f1}.mapa03 .c3{fill:#8fb2e6}.mapa03 .c4{fill:#5b8fd6}.mapa03 .c5{fill:#1f5fbf}.mapa03 .c6{fill:#0b2f6b}
+.ley03{position:absolute;left:12px;bottom:12px;width:300px;padding:10px 12px;background:rgba(255,255,255,.7)}
+.ley03-rampa{display:flex;margin-top:6px}
+.ley03-etq{display:flex;margin-top:2px}
+.ley03-etq span{flex:1;text-align:center}
+.ley03-nota{margin-top:6px;display:flex;align-items:center;gap:6px}
+.ley03-nota .c0{display:inline-block;width:12px;height:12px;border:1px solid #c3cad5}
+.zoomhint03{top:12px;bottom:auto}   /* arriba: abajo a la izquierda va la leyenda */
+/* leyenda de la 03 como interruptor (misma lógica que la 02f) */
+.ley03-rampa{position:relative}
+.ley03-rampa button{flex:1;height:12px;padding:0;margin:0;border:0;appearance:none;-webkit-appearance:none;cursor:pointer}
+.ley03-rampa button:hover,.ley03-rampa button[aria-pressed="true"]{outline:2px solid var(--texto-tinta);outline-offset:1px;position:relative;z-index:1}
+.ley03-rampa button:focus-visible{outline:2px solid var(--dato-principal);outline-offset:1px}
+.ley03-rampa button.c1{background:#eceff3;box-shadow:inset 0 0 0 1px #d5dbe3}
+.ley03-rampa button.c2{background:#c9d9f1}.ley03-rampa button.c3{background:#8fb2e6}.ley03-rampa button.c4{background:#5b8fd6}.ley03-rampa button.c5{background:#1f5fbf}.ley03-rampa button.c6{background:#0b2f6b}
+.ley03-clic{position:absolute;left:128px;top:4px;width:22px;height:32px;pointer-events:none;visibility:hidden;opacity:0}
+
+/* ---------- 05 · Lago (intro): mapa a sangre con velo azul ---------- */
+.capa-p05{position:absolute;inset:0;z-index:29;overflow:hidden;visibility:hidden;background:var(--fondo-superficie)}   /* el azul inicial es el velo */
+.mapa05{position:absolute;left:-400px;top:-240px;width:2400px;height:1440px;overflow:visible;background:#eef0f3}
+.mapa05 .relieve05 image{mix-blend-mode:multiply;opacity:.9}
+.mapa05 .lago05{fill:#5b6fd0;fill-opacity:.85;stroke:#4a5bb8;stroke-width:1px;vector-effect:non-scaling-stroke;mix-blend-mode:multiply}   /* el lago toma la textura del relieve */
+.mapa05 .neza05-halo{fill:none;stroke:#fff;stroke-width:4px;vector-effect:non-scaling-stroke}
+.mapa05 .neza05{fill:none;stroke:var(--fondo-fuerte);stroke-width:1.5px;vector-effect:non-scaling-stroke}
+.velo05{position:absolute;inset:0;background:var(--fondo-fuerte) url(../img/portada_gradiente.jpg) left center/cover no-repeat}   /* degradado de la portada; termina al 82 % como en Figma */
+.titulo05{position:absolute;left:420px;top:433px;width:761px;text-align:center;color:#fff}
+.atribucion05{position:absolute;right:12px;bottom:8px;margin:0;font:400 10px/12px 'IBM Plex Mono',monospace;color:rgba(255,255,255,.7)}
+.atribucion05 a{color:inherit;text-decoration:none}
+/* hexágono de la transición 03 → 05 */
+.salto-hex{position:absolute;inset:0;width:100%;height:100%;z-index:30;pointer-events:none;visibility:hidden}
+.salto-hex path{fill:var(--fondo-fuerte)}
+.capa-p05 .fuente05 b{font-weight:500}
+.capa-p05 .mapa-wrap05{position:absolute;inset:0}
+.borde05{position:absolute;left:-400px;top:-240px;width:2400px;height:1440px;overflow:visible}
+.borde05 path{fill:none;stroke:var(--dato-principal);stroke-opacity:.3;stroke-width:1.5px;stroke-linejoin:round;vector-effect:non-scaling-stroke}   /* contorno del lago en la Lago-C, atenuado al 30 % */
+.zoom05{position:absolute;inset:0;transform-origin:0 0}   /* zoom de salida 05 → 06 */
+
+/* ---------- 06 · Suelo ---------- */
+.capa-p06{position:absolute;inset:0;z-index:31;overflow:hidden;visibility:hidden;background:var(--fondo-superficie)}
+.lead06 p+p{margin-top:30px}
+.cifra06 .u{font:400 36px/40px 'Archivo Black','Archivo',sans-serif;letter-spacing:-.02em;margin-left:2px}
+.capa-p06 .fuente06 b{font-weight:700}
+/* mapa a sangre: el área cubre más que el lienzo (−400…2000 × −240…1200); el viewBox conserva las coordenadas del recuadro de Figma (812,137) */
+.mapbox06{position:absolute;left:-400px;top:-240px;width:2400px;height:1440px;overflow:hidden;z-index:0}
+.mapa06{position:absolute;inset:0;width:2400px;height:1440px}
+.mapa06 path{vector-effect:non-scaling-stroke;stroke-linejoin:round}
+.mapa06 .teselas06 image{opacity:.22;mix-blend-mode:multiply}   /* MapTiler atenuado, como la 05 al 22 % */
+.mapa06 .relieve06 image{opacity:.2;mix-blend-mode:multiply}    /* sombreado de relieve atenuado */
+/* rampa de hundimiento (= estilo subsidencia_ocre de QGIS) */
+.mapa06 .zona06{stroke:none}
+.mapa06 .z2{fill:#f1e6cc}.mapa06 .z10{fill:#e2c98f}.mapa06 .z20{fill:#d29b2e}.mapa06 .z30{fill:#c8442b}.mapa06 .z35{fill:#8e1b1b}
+.mapa06 .mun06{fill:none;stroke:rgba(255,255,255,.55);stroke-width:.6px}
+.mapa06 .neza06-halo{fill:none;stroke:#fff;stroke-width:4px}
+.mapa06 .neza06{fill:none;stroke:var(--fondo-fuerte);stroke-width:1.5px}
+.atribucion06{position:absolute;right:412px;bottom:280px;margin:0;font:400 10px/12px 'IBM Plex Mono',monospace;color:var(--texto-tinta-media)}
+.atribucion06 a{color:inherit;text-decoration:none}
+/* leyenda de la 06: se arma conforme aparecen las zonas */
+.ley06{position:absolute;left:1212px;bottom:300px;padding:10px 12px;background:rgba(255,255,255,.7)}
+.ley06 ul{list-style:none;margin:2px 0 0;padding:0}
+.ley06 li{display:flex;align-items:center;gap:8px;overflow:hidden;height:20px;padding-top:4px;font:500 12px/16px 'Archivo',system-ui,sans-serif;color:var(--texto-tinta-media)}
+.ley06 i{display:inline-block;width:16px;height:12px}
+.ley06 .z2{background:#f1e6cc}.ley06 .z10{background:#e2c98f}.ley06 .z20{background:#d29b2e}.ley06 .z30{background:#c8442b}.ley06 .z35{background:#8e1b1b}
+.mapbox06{touch-action:pan-y}
+.mapa06.nav{cursor:grab}.mapa06.nav:active{cursor:grabbing}
+.zoomui06{right:420px;bottom:300px}   /* esquina inferior derecha del lienzo */
+.zoomhint06{left:1212px;top:336px;bottom:auto}
+#tip06 .tip-num{display:block;font-size:16px;line-height:22px}
+/* velo claro detrás de la columna de texto para que se lea sobre el mapa a sangre */
+/* velo del lado izquierdo, igual en la 05 (Lago-C) y la 06: atenúa el relieve detrás del texto sin dejarlo en blanco */
+.velo06,.velo-izq05{position:absolute;left:-400px;top:-240px;width:1400px;height:1440px;z-index:1;pointer-events:none;
+  background:linear-gradient(to right,rgba(245,247,250,.8) 0,rgba(245,247,250,.6) 55%,rgba(245,247,250,.3) 75%,rgba(245,247,250,0) 100%)}
+.capa-p06 .abs{z-index:2}
+.capa-p06 .tip{z-index:5}
+.capa-p06{background:transparent}   /* la 05 se ve debajo mientras su texto sube */
+
+.capa-p05 .abs,.capa-p05 .titulo05{z-index:2}   /* el texto va encima del velo izquierdo */
+
+/* ---------- Piloto Mapillary: tarjeta "Así se ve" (P01) ---------- */
+.mly{position:absolute;left:1176px;top:93px;width:344px;padding:14px 16px 12px;background:var(--fondo-elevada);border:1px solid var(--linea-suave);
+  border-radius:var(--radio-2);box-shadow:0 8px 24px rgba(27,36,48,.12);z-index:6;
+  opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .25s,transform .25s,visibility 0s .25s}
+.mly.on{opacity:1;visibility:visible;transform:none;transition:opacity .25s,transform .25s}
+.mly-cerrar{position:absolute;right:8px;top:6px;width:28px;height:28px;border:0;background:none;font-size:20px;line-height:1;color:var(--texto-tinta-media);cursor:pointer}
+.mly-nombre{font:600 16px/22px 'Archivo',sans-serif;color:var(--texto-tinta);margin-top:4px;padding-right:24px}
+.mly-foto{margin-top:10px;aspect-ratio:4/3;background:var(--fondo-hundida);overflow:hidden;border-radius:var(--radio-1)}
+.mly-img{display:block;width:100%;height:100%;object-fit:cover}
+.mly.cargando .mly-foto{animation:mlyPulso 1.2s ease-in-out infinite}
+.mly.vacio .mly-foto{display:none}
+@keyframes mlyPulso{50%{opacity:.5}}
+.mly-meta{margin-top:8px}
+.mly-meta a{color:inherit}
+.tip-mly{color:var(--dato-principal)!important;margin-top:4px}
+/* icono de scroll de la portada (Figma 163:65): blanco al 75 %, parpadea y rebota */
+.portada-capa .icono-scroll{position:absolute;left:782px;top:820px;width:36px;height:90px;display:block}
+.portada-capa .icono-scroll svg{display:block;width:100%;height:100%;opacity:.75;animation:scrollBote 1.6s ease-in-out infinite,scrollParpadeo 1.6s ease-in-out infinite}
+.portada-capa .icono-scroll:focus-visible{outline:2px solid #fff;outline-offset:6px}
+@keyframes scrollBote{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+@keyframes scrollParpadeo{0%,100%{opacity:.75}50%{opacity:.3}}
+@media (prefers-reduced-motion: reduce){.portada-capa .icono-scroll svg{animation:none}}
+
+/* ---------- Índice de pantallas (js/indice.js): rayitas discretas a la derecha, en todas las pantallas ---------- */
+.indice{position:fixed;right:18px;top:50%;transform:translateY(-50%);z-index:60;display:flex;flex-direction:column;gap:10px;
+  mix-blend-mode:difference;opacity:0;transition:opacity .4s}
+.indice.on{opacity:1}
+.indice button{position:relative;display:block;width:14px;height:12px;padding:0;border:0;background:none;cursor:pointer}
+.indice button::before{content:"";position:absolute;right:0;top:5px;width:6px;height:2px;border-radius:1px;background:#fff;opacity:.4;transition:width .3s,opacity .3s}
+.indice button:hover::before{opacity:.75}
+.indice button[aria-current="step"]::before{width:14px;opacity:.85}
+.indice button span{position:absolute;right:22px;top:-1px;white-space:nowrap;font:500 10px/14px 'IBM Plex Mono',monospace;letter-spacing:.06em;
+  text-transform:uppercase;color:#fff;opacity:0;transform:translateX(4px);transition:opacity .2s,transform .2s;pointer-events:none}
+.indice button:hover span,.indice button:focus-visible span{opacity:.8;transform:none}
+.indice button:focus-visible{outline:1px solid #fff;outline-offset:2px}
+/* icono de mano (Figma 170:69) en las leyendas clicables: negro al 75 % con contorno blanco para contrastar sobre cualquier fondo,
+   y un toque suave (se hunde y regresa) */
+.mano-clic{overflow:visible;transform-origin:35% 15%;animation:manoToque 1.4s ease-in-out infinite}
+.mano-clic path{fill:rgba(0,0,0,.75);stroke:rgba(255,255,255,.9);stroke-width:4px;paint-order:stroke;stroke-linejoin:round}
+@keyframes manoToque{0%,55%,100%{transform:translate(0,0) scale(1)}25%{transform:translate(0,3px) scale(.9)}}
+@media (prefers-reduced-motion: reduce){.mano-clic{animation:none}}
+
+/* ---------- 06b · Acuíferos ---------- */
+.capa-p06b{position:absolute;inset:0;z-index:32;overflow:hidden;visibility:hidden;background:transparent}   /* transparente: la 06 se ve debajo durante el relevo */
+.fondo06b{position:absolute;left:-400px;top:-240px;width:2400px;height:1440px;background:var(--fondo-superficie);z-index:0}
+.mapbox06b{position:absolute;left:-400px;top:-240px;width:2400px;height:1440px;overflow:hidden;z-index:0}
+.mapa06b{position:absolute;inset:0;width:2400px;height:1440px}
+.mapa06b path{vector-effect:non-scaling-stroke;stroke-linejoin:round}
+.mapa06b .cara06b{stroke:#fff;stroke-width:1px;cursor:default}
+.mapa06b .cara06b.activa{stroke:var(--fondo-fuerte);stroke-width:1.5px}
+.mapa06b .mun06b{fill:none;stroke:rgba(40,50,65,.25);stroke-width:.6px;pointer-events:none}
+.mapa06b .zmvm06b{fill:none;stroke:rgba(27,36,48,.35);stroke-width:1px;pointer-events:none}
+.mapa06b .neza06b-halo{fill:none;stroke:#fff;stroke-width:4px;pointer-events:none}
+.mapa06b .neza06b{fill:none;stroke:var(--fondo-fuerte);stroke-width:1.5px;pointer-events:none}
+.mapa06b .etq06b{pointer-events:none}
+.etq06b-t{font:600 12px/14px 'Archivo Narrow','Archivo',sans-serif;letter-spacing:.04em;text-transform:uppercase;fill:var(--texto-tinta);text-anchor:middle}   /* = Técnico/Etiqueta mapa, sin halo */
+.etq06b-t.sobre-oscuro{fill:#fff}
+.velo06b{position:absolute;left:-400px;top:-240px;width:1400px;height:1440px;z-index:1;pointer-events:none;
+  background:linear-gradient(to right,rgba(245,247,250,.8) 0,rgba(245,247,250,.6) 55%,rgba(245,247,250,.3) 75%,rgba(245,247,250,0) 100%)}
+.lead06b p+p{margin-top:30px}
+.capa-p06b .fuente06b b{font-weight:700}
+.capa-p06b .abs{z-index:2}
+.ley06b{left:1350px;top:716px;padding:10px 12px;background:rgba(255,255,255,.7);white-space:nowrap}   /* como la caja de la 06 */
+.ley06b ul{list-style:none;margin:2px 0 0;padding:0}
+.ley06b li{display:flex;align-items:center;gap:8px;height:20px;padding-top:4px;font:500 12px/16px 'Archivo',system-ui,sans-serif;color:var(--texto-tinta-media)}
+.ley06b i{display:inline-block;width:16px;height:12px}
+.capa-p06b .tip{z-index:5}
+#tip06b .tip-num{display:block;font-size:16px;line-height:22px}
+.fondo06{position:absolute;left:-400px;top:-240px;width:2400px;height:1440px;background:var(--fondo-superficie);z-index:0;pointer-events:none}
+/* 06a · Tubería: pozos de ODAPAS sobre el mapa de la 06 */
+.lead06a p+p{margin-top:30px}
+.capa-p06 .fuente06a b{font-weight:700}
+.mapa06 .pozo06{fill:var(--dato-principal);stroke:#fff;stroke-width:1.5px;cursor:default}
+.mapa06 .guia-pozo{fill:none;stroke:var(--texto-tinta-media);stroke-width:.75px;vector-effect:non-scaling-stroke}
+.mapa06 .caja-pozo{fill:rgba(255,255,255,.85)}
+.mapa06 .etq-pozo text{font:500 11px/14px 'Archivo',system-ui,sans-serif;fill:var(--texto-tinta)}
+.mapa06 .etq-pozo{pointer-events:none}
+
+/* ---------- 08 · Las huellas (casa en línea sobre azul fluido) ---------- */
+.capa-p08{position:absolute;inset:0;z-index:33;overflow:hidden;visibility:hidden;color:#fff;--w:0;
+  /* barrido de derecha a izquierda: --w va de 0 a 1 en la timeline (js/p08.js) */
+  -webkit-mask-image:linear-gradient(to left,#000 calc(var(--w)*140% - 40%),transparent calc(var(--w)*140%));
+          mask-image:linear-gradient(to left,#000 calc(var(--w)*140% - 40%),transparent calc(var(--w)*140%))}
+.casa08 .flujo08{stroke-dasharray:17.7 21.6;animation:flujo08 1.4s linear infinite}   /* agua que corre por la tubería, de izquierda a derecha */
+@keyframes flujo08{to{stroke-dashoffset:-39.3}}
+@media (prefers-reduced-motion:reduce){.casa08 .flujo08{animation:none}}
+.fondo08{position:absolute;left:-400px;top:-240px;width:2400px;height:1440px;background:#0a4fd8;overflow:hidden;z-index:0}   /* = componente "Fondo · azul fluido" */
+.fondo08 i{position:absolute;border-radius:50%}
+.fondo08 .e1{left:140px;top:360px;width:980px;height:900px;background:#0434b0;filter:blur(95px)}
+.fondo08 .e2{left:1220px;top:-20px;width:900px;height:520px;background:#0a3fc8;filter:blur(85px)}
+.fondo08 .e3{left:1020px;top:540px;width:980px;height:640px;background:#2a7bff;filter:blur(105px)}
+.fondo08 .e4{left:1580px;top:260px;width:560px;height:340px;background:#2f6ff0;opacity:.7;filter:blur(85px)}   /* antes #78aaff: muy claro arriba a la derecha */
+.fondo08 .e5{left:1520px;top:960px;width:760px;height:420px;background:#1f5fd8;opacity:.8;filter:blur(85px)}   /* antes #eef3fb: muy claro abajo a la derecha */
+.fondo08 .e6{left:1740px;top:1040px;width:320px;height:220px;background:#ffd3ae;opacity:0;filter:blur(60px)}   /* durazno apagado */
+.fondo08 .e7{left:480px;top:1000px;width:900px;height:420px;background:#0638b8;filter:blur(85px)}
+.casa08-wrap{position:absolute;left:598px;top:212px;width:1002.5px;height:748px;z-index:1}
+.casa08{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.capa-p08 .abs{z-index:2;color:#fff}
+.capa-p08 .t-leyenda-cifra{color:#fff}
+
+
+/* ---------- 10 · ¿Y si se captara la lluvia? (SCALL de la CDMX) ---------- */
+.capa-p10{position:absolute;inset:0;z-index:34;overflow:hidden;visibility:hidden;background:var(--fondo-superficie)}
+.capa-p10 .frame::before{content:'';position:absolute;left:-400px;top:-240px;width:2400px;height:1440px;background:var(--fondo-superficie);z-index:0}
+.mapa10{position:absolute;left:720px;top:0;width:880px;height:960px;overflow:hidden;
+  -webkit-mask-image:linear-gradient(to right,transparent 0,#000 120px);mask-image:linear-gradient(to right,transparent 0,#000 120px)}
+.kernel10{z-index:1}
+.puntos10{z-index:2}
+.limites10{z-index:3}
+.limites10 path{fill:none;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.limites10 .mun10{stroke:#d5dbe3;stroke-width:.45px}
+.limites10 .zmvm10{stroke:#7a8494;stroke-width:.85px}
+.limites10 .neza10-halo{stroke:#fff;stroke-width:3.4px;stroke-linecap:round}
+.limites10 .neza10{stroke:var(--fondo-fuerte);stroke-width:1.7px;stroke-linecap:round}
+.capa-p10 .abs{z-index:4}
+.capa-p10 .fuente10{width:586px}
+.capa-p10 .titulo10,.capa-p11 .titulo11{white-space:nowrap}
+.limites10 .etq10{font-family:'Archivo Narrow','Archivo',sans-serif;font-weight:600;letter-spacing:.04em;fill:var(--fondo-fuerte);stroke:#fff;stroke-width:.5px;paint-order:stroke}
+/* 10b · Un día de déficit (retícula de 365 días) */
+.ret10{position:absolute;left:82px;top:471px;display:grid;grid-template-columns:repeat(53,25.1px);grid-template-rows:repeat(7,26.86px);gap:2px;z-index:4}
+.ret10 i{display:block;box-shadow:inset 0 0 0 1px #dfe3e8;border-radius:1px}
+.ret10 i.on{background:#dfe3e8;box-shadow:none}
+.ret10 i.azul{background:var(--dato-principal);box-shadow:none;transform-origin:50% 50%}
+.etq-ret10{position:absolute;left:82px;top:419px;width:1437px;height:48px;z-index:4;pointer-events:none}
+.etq-ret10 p{margin:0}
+.etq-ret10 span{position:absolute;top:32px;white-space:nowrap}
+.llamada10{position:absolute;left:1316.3px;top:673px;width:200px;z-index:4;text-align:right;pointer-events:none}
+.llamada10 i{position:absolute;right:12.5px;top:2px;width:1px;height:30px;background:var(--dato-principal);transform-origin:50% 0}
+.llamada10 p{margin:38px 0 0;white-space:nowrap}
+.pie10b{font:400 26px/38px 'Archivo',system-ui,sans-serif;color:var(--dato-principal);margin:0}
+#tip10 .tip-num{display:block;font-size:16px;line-height:22px}
+
+/* ---------- 11a · ¿Por qué tantas purificadoras? (cadena de posibles causas, Figma 251:97) ---------- */
+.capa-p11a{position:absolute;inset:0;z-index:35;overflow:hidden;visibility:hidden;color:#fff}
+.capa-p11a .abs{z-index:2;color:#fff}
+.lead11a p{margin:0}.lead11a p+p{margin-top:30px}
+.causa11a{position:absolute;z-index:2;width:252px;min-height:147px;box-sizing:border-box;padding:16px 18px;border:2px solid #fff;border-radius:8px}
+.causa11a h3{margin:0 0 6px;color:#fff}
+.causa11a p{margin:0;font:400 14px/21px 'Archivo',system-ui,sans-serif;color:#fff}
+.flechas11a{position:absolute;left:0;top:0;width:1600px;height:960px;z-index:2;overflow:visible}
+.flechas11a path{fill:none;stroke:#fff;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.flechas11a .chevron{stroke-width:2.5}
+.purif11a{position:absolute;z-index:2;width:830px;height:143px;box-sizing:border-box;padding:15px 0 0;background:#e6eef9;border-radius:8px;text-align:center}
+.purif11a h3{margin:0;color:var(--dato-principal)}
+.datos11a{display:grid;grid-template-columns:repeat(3,1fr);margin-top:15px}
+.dato11a{margin:0;padding:4px 0;color:var(--texto-tinta)}
+.dato11a+.dato11a{border-left:1px solid var(--dato-principal)}
+.dato11a b{display:block;font:400 34px/40px 'Archivo Black','Archivo',sans-serif;color:var(--dato-principal);letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.dato11a span{display:block;font:400 14px/21px 'Archivo',system-ui,sans-serif}
+.fuente11a{color:#fff}
+
+/* ---------- 11 · Cierre: todo en el mismo lugar (mapa con capas) ---------- */
+.capa-p11{position:absolute;inset:0;z-index:36;overflow:hidden;visibility:hidden;background:var(--fondo-superficie)}   /* mismo fondo que la 02f · Bivariado */
+.capa-p11 .frame::before{content:'';position:absolute;left:-400px;top:-240px;width:2400px;height:1440px;background:var(--fondo-superficie);z-index:0}
+.capa-p11 .abs{z-index:2}
+.capas11{left:80px;top:431px;width:325px;box-sizing:border-box;padding:15px 17px 6px;background:#fff;border:1px solid var(--linea-suave);border-radius:8px;box-shadow:0 4px 16px rgba(27,36,48,.08)}
+.capas11 .t-eyebrow{margin:0 0 10px}
+.comp11{left:80px;top:722px;width:325px;display:flex;flex-direction:column;gap:6px}
+.comp11 .t-eyebrow{margin:0}
+.comp11 select{appearance:none;-webkit-appearance:none;width:100%;box-sizing:border-box;padding:10px 36px 10px 14px;border:1px solid var(--linea-suave);border-radius:8px;
+  background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23556070' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 14px center;
+  font:400 14px/21px 'Archivo',system-ui,sans-serif;color:var(--texto-tinta);cursor:pointer;box-shadow:0 4px 16px rgba(27,36,48,.08)}
+.comp11 select:focus-visible{outline:2px solid var(--dato-principal);outline-offset:2px}
+.fila11{display:grid;grid-template-columns:30px 1fr auto;column-gap:10px;align-items:center;padding:6px 0 10px}
+.fila11 .nom{font:400 14px/21px 'Archivo',system-ui,sans-serif;color:var(--texto-tinta);margin:0}
+.fila11 .sub,.fila11 .nota-capa{display:none}   /* el panel sólo lleva el nombre de cada capa (7 dic) */
+.fila11 .sub{font:500 12px/16px 'Archivo',system-ui,sans-serif;color:var(--texto-tinta-media);margin:2px 0 0}
+.fila11 .rampa{display:flex;align-self:center}
+.fila11 .rampa i{display:block;width:8px;height:12px}
+.fila11 .rampa.biv11{display:grid;grid-template-columns:repeat(3,5px);grid-template-rows:repeat(3,5px);gap:0}
+.fila11 .rampa.biv11 i{width:5px;height:5px}
+.biv11-sin{fill:none;stroke:#d5dbe3;stroke-width:.3px;vector-effect:non-scaling-stroke}
+.fila11 [role="switch"]{position:relative;width:30px;height:18px;border-radius:9px;border:0;padding:0;cursor:pointer;background:#c3cad4;transition:background .2s}
+.fila11 [role="switch"]::after{content:'';position:absolute;left:2px;top:2px;width:14px;height:14px;border-radius:50%;background:#fff;transition:transform .2s;box-shadow:0 1px 2px rgba(0,0,0,.15)}
+.fila11 [role="switch"][aria-checked="true"]{background:var(--dato-principal)}
+.fila11 [role="switch"][aria-checked="true"]::after{transform:translateX(12px)}
+.fila11 [role="switch"]:focus-visible{outline:2px solid var(--dato-principal);outline-offset:2px}
+.mapbox11{position:absolute;left:640px;top:80px;width:880px;height:800px;border-radius:4px;overflow:hidden;background:#f5f7fa;z-index:1}
+.mapa11{position:absolute;inset:0;width:880px;height:800px;cursor:grab;touch-action:none}
+.mapa11:active{cursor:grabbing}
+.mapa11 path{vector-effect:non-scaling-stroke;stroke-linejoin:round}
+.capa11{opacity:0;transition:opacity .45s ease;pointer-events:none}
+.capa11.on{opacity:1}
+.capa11[data-capa="acuiferos"].on .acu11{pointer-events:visiblePainted}
+.acu11{fill-opacity:.35;stroke-opacity:.9;stroke-width:1.5px;stroke-dasharray:6 4}
+.lago11{fill:#5b8fd6;fill-opacity:.22;stroke:#1f5fbf;stroke-width:1.25px}
+.hund11{fill-opacity:.45;stroke:none}
+.scall11{fill-opacity:.5}   /* más transparente: deja ver lo que hay debajo */
+.pur11{fill:none;stroke:rgba(31,95,191,.6);stroke-width:3px;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.mun11{fill:none;stroke:#d5dbe3;stroke-width:.6px;pointer-events:none}
+.zmvm11{fill:none;stroke:#7a8494;stroke-width:1px;pointer-events:none}
+.neza11-halo{fill:none;stroke:#fff;stroke-width:6px;pointer-events:none}
+.neza11{fill:none;stroke:var(--fondo-fuerte);stroke-width:2.5px;pointer-events:none}
+.etq11{pointer-events:none}
+.etq11-t{font:600 12px/14px 'Archivo Narrow','Archivo',sans-serif;letter-spacing:.04em;text-anchor:middle;fill:#455064;opacity:0;transition:opacity .45s;paint-order:stroke;stroke:#f5f7fa;stroke-width:3px}
+.etq11-t.on,.etq11-t.neza{opacity:1}
+.etq11-t.neza{fill:var(--fondo-fuerte)}
+.etq11-t.lago{fill:var(--dato-principal)}
+.zoomui11{position:absolute;right:16px;bottom:16px;display:flex;flex-direction:column;background:#fff;border:1px solid var(--linea-suave);border-radius:6px;overflow:hidden}
+.zoomui11 button{width:56px;height:32px;border:0;border-top:1px solid #eceff3;background:#fff;font:600 12px/14px 'Archivo Narrow','Archivo',sans-serif;color:var(--texto-tinta);cursor:pointer}
+.zoomui11 button:first-child{border-top:0}
+.zoomui11 button:hover{color:var(--dato-principal)}
+.escala11{position:absolute;left:16px;bottom:16px;margin:0;display:flex;flex-direction:column;gap:4px;color:var(--texto-tinta)}
+.escala11 i{display:block;height:2px;background:var(--texto-tinta)}
+#tip11 small{display:block;color:var(--texto-tinta-media);font-size:12px;line-height:16px}
+#tip11 .tip-num{display:block;font-size:16px;line-height:22px}
+.fila11 .rampa i.punto{width:6px;height:6px;border-radius:50%;background:rgba(31,95,191,.75);margin-left:3px}
+.cob11{fill:none;stroke:#556070;stroke-width:1.25px;stroke-dasharray:5 4;pointer-events:none}
+.etq11-t.cob{fill:#556070;font-size:11px}
+.fila11 .nota-capa{font:400 11px/14px 'Archivo',system-ui,sans-serif;color:var(--texto-tinta-media);margin:4px 0 0}
+.fila11 [data-capa="scall"] ~ .rampa i{opacity:.55}   /* rampa de la leyenda con la misma transparencia que la capa */
+
+/* ---------- 11c · Cierre (frase final sobre azul fluido, Figma 251:831) ---------- */
+.capa-p11c{position:absolute;inset:0;z-index:37;overflow:hidden;visibility:hidden;color:#fff}
+.frase11c{position:absolute;left:250px;top:300px;width:1100px;margin:0;z-index:2;text-align:center;font:700 64px/66.5px 'Archivo Narrow','Archivo',sans-serif;letter-spacing:-.005em}
+.bajada11c{position:absolute;left:480px;top:462px;width:640px;margin:0;z-index:2;text-align:center;font:400 21px/31.5px 'Archivo',system-ui,sans-serif;opacity:.9}
+.volver11c{position:absolute;left:707px;top:574px;z-index:2;display:inline-flex;align-items:center;gap:10px;padding:14px 26px;border-radius:999px;
+  background:rgba(255,255,255,.12);border:1.25px solid rgba(255,255,255,.8);color:#fff;font:600 16px/19px 'Archivo',system-ui,sans-serif;cursor:pointer;transition:background .2s}
+.volver11c:hover,.volver11c:focus-visible{background:rgba(255,255,255,.24);outline:none}
+.pie11c{position:absolute;left:80px;top:860px;width:1440px;z-index:2;border-top:1px solid rgba(255,255,255,.3);display:flex;justify-content:space-between;align-items:flex-start;padding-top:17px}
+.pie11c p{margin:0;font:500 12px/18px 'Archivo',system-ui,sans-serif}
+.creditos11c{opacity:.8}.fuentes11c{opacity:.65;font-weight:400!important}
+
+/* 11 · leyenda interactiva del bivariado (como la de la 02f); sólo se ve con la capa prendida */
+.ley11biv{position:absolute;left:656px;top:700px;width:330px;height:130px;background:rgba(255,255,255,.8);border-radius:6px;z-index:3;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
+.ley11biv.on{opacity:1;visibility:visible}
+.ley11biv-caja button{position:absolute;width:24px;height:24px;border:1px solid #c3cad5;box-sizing:border-box;padding:0;margin:0;cursor:pointer;appearance:none;-webkit-appearance:none}
+.ley11biv-caja button:hover{outline:2px solid var(--texto-tinta);outline-offset:1px}
+.ley11biv-caja button:focus-visible{outline:2px solid var(--dato-principal);outline-offset:1px}
+.ley11biv-caja button[aria-pressed="true"]{outline:2px solid var(--texto-tinta);outline-offset:1px}
+.ley11biv-x{position:absolute;left:36px;top:98px;margin:0;white-space:nowrap}
+.ley11biv-y{position:absolute;left:10px;top:90px;margin:0;white-space:nowrap;transform:rotate(-90deg);transform-origin:0 0}
+.ley11biv-nota{position:absolute;left:122px;top:14px;width:196px;margin:0}

@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Huellas de la escasez</title>
+<meta name="description" content="Lo que las purificadoras dicen del agua en Nezahualcóyotl.">
+<link rel="preload" as="image" href="img/portada_gradiente.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Archivo+Black&family=Archivo+Narrow:wght@600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<!-- PANTALLA 01 · se fija (pin) y el scroll anima sólo el lado derecho -->
+<section id="p01" class="screen">
+
+    <!-- PANTALLA 00 · Portada (Figma: "00 · Portada · variante Lago"). Es una capa encima de la P01:
+         al hacer scroll se disuelve y su contorno de Neza viaja al Neza del mapa (ver js/p00.js) -->
+    <div id="p00" class="portada-capa" aria-label="Portada">
+      <div class="fondo-onda" aria-hidden="true"><div class="portada-fondo"></div></div>
+      <!-- filtro de la onda del degradado (hover en la portada) -->
+      <svg class="filtros00" width="0" height="0" aria-hidden="true" focusable="false">
+        <filter id="onda00" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+          <feTurbulence id="onda00Ruido" type="fractalNoise" baseFrequency="0.006 0.012" numOctaves="2" seed="7" result="ruido"/>
+          <feDisplacementMap id="onda00Desp" in="SourceGraphic" in2="ruido" scale="0" xChannelSelector="R" yChannelSelector="G"/>
+        </filter>
+      </svg>
+      <div class="frame" data-frame>
+        <svg class="lago-svg" viewBox="0 0 1600 960" width="1600" height="960" aria-hidden="true">
+          <g id="portadaMapa">
+            <g id="nezaPos"><path id="zmvmContorno" vector-effect="non-scaling-stroke" d=""/><path id="nezaContorno" vector-effect="non-scaling-stroke" fill-rule="evenodd" d=""/></g>
+          </g>
+        </svg>
+        <p class="t-portada-eyebrow etiqueta-lago" aria-hidden="true">Zona Metropolitana del Valle de México</p>
+        <div class="texto">
+          <p class="t-portada-eyebrow eyebrow">Nezahualcóyotl, Estado de México · 2026</p>
+          <h1 class="t-portada-titulo titulo"><span class="ln"><span>Huellas</span></span><span class="ln"><span>de la escasez</span></span></h1>
+          <p class="t-portada-subtitulo subtitulo">Lo que las purificadoras dicen del agua en Nezahualcóyotl</p>
+        </div>
+        <a class="icono-scroll" href="#p01" aria-label="Desliza para empezar">
+          <svg viewBox="0 0 36 90" aria-hidden="true"><g fill="#fff">
+            <path d="M35.42 37.6317C35.419 28.0667 27.667 20.3147 18.102 20.3137H17.318C7.753 20.3147 0.001 28.0667 0 37.6317V52.3507C0.001 61.9157 7.753 69.6667 17.318 69.6677H18.102C27.667 69.6667 35.419 61.9147 35.42 52.3507V37.6317ZM32.516 52.3507C32.515 56.3357 30.905 59.9297 28.294 62.5427C25.681 65.1537 22.086 66.7637 18.101 66.7647H17.317C13.332 66.7637 9.737 65.1537 7.124 62.5427C4.513 59.9297 2.903 56.3347 2.902 52.3507V37.6317C2.903 33.6467 4.513 30.0517 7.124 27.4387C9.737 24.8277 13.332 23.2177 17.317 23.2167H18.101C22.086 23.2177 25.68 24.8277 28.294 27.4387C30.905 30.0517 32.515 33.6467 32.516 37.6317V52.3507Z"/>
+            <path d="M17.687 34.9038C16.885 34.9038 16.235 35.5538 16.235 36.3558V40.6138C16.235 41.4158 16.885 42.0658 17.687 42.0658C18.489 42.0658 19.139 41.4158 19.139 40.6138V36.3558C19.139 35.5538 18.489 34.9038 17.687 34.9038Z"/>
+            <path d="M16.803 89.6826C17.333 90.1066 18.086 90.1066 18.617 89.6826L25.875 83.8766C26.501 83.3756 26.602 82.4626 26.102 81.8366C25.601 81.2106 24.688 81.1096 24.062 81.6096L17.71 86.6896L11.359 81.6086C10.733 81.1076 9.81902 81.2096 9.31902 81.8356C8.81802 82.4616 8.92001 83.3746 9.54601 83.8756L16.803 89.6826Z"/>
+            <path d="M24.061 8.39275C24.687 8.89375 25.6 8.79175 26.101 8.16575C26.602 7.53975 26.5 6.62675 25.874 6.12575L18.616 0.31875C18.085 -0.10625 17.333 -0.10625 16.802 0.31875L9.544 6.12475C8.918 6.62575 8.816 7.53875 9.317 8.16475C9.818 8.79075 10.731 8.89175 11.357 8.39175L17.71 3.31175L24.061 8.39275Z"/>
+          </g></svg>
+        </a>
+      </div>
+    </div>
+
+  <div class="frame" data-frame>
+    <!-- Posiciones y estilos tomados de Figma (frame 01-Purificadoras, 1600×960) -->
+    <h2 class="t-display tinta abs" style="top:96px">¿Has notado cuántas purificadoras hay en Neza?</h2>
+    <div class="t-lead tinta abs lead01" style="top:256px">
+      <p>En Neza las purificadoras forman parte del paisaje, tanto que ya casi nadie se fija en ellas.</p>
+      <p>Sin embargo, lo normal también es un dato. Al ubicarlas en el mapa del valle, el color se intensifica hacia el oriente y la mancha más fuerte cae en Neza, que tiene 828 purificadoras.</p>
+      <p>Cada punto es una purificadora de agua registrada por el INEGI. En toda la Zona Metropolitana hay 9,293, y en ningún otro municipio están tan juntas como en Neza.</p>
+    </div>
+
+    <div class="abs" style="top:608px" data-step="cifra0">
+      <p class="t-cifra-xl dato">9,293</p>
+      <p class="t-leyenda-cifra pie">purificadoras en la Zona Metropolitana</p>
+    </div>
+    <div class="abs" style="top:608px" data-step="cifra1">
+      <p class="t-cifra-xl dato">828</p>
+      <p class="t-leyenda-cifra pie">purificadoras en Nezahualcóyotl</p>
+    </div>
+
+    <p class="t-coordenada media abs" style="top:902px">Fuente: INEGI, DENUE 05/2026 (SCIAN 312112). Marco Geoestadístico 2025.</p>
+
+    <div class="mapbox" id="mapbox">
+      <svg class="base" id="base" viewBox="0 0 708 773" aria-label="Mapa de purificadoras en la Zona Metropolitana del Valle de México"></svg>
+      <canvas id="puntos" width="1416" height="1546"></canvas>
+      <svg class="top" id="top" viewBox="0 0 708 773" aria-hidden="true"></svg>
+      <svg class="over" id="over" viewBox="0 0 708 773" aria-hidden="true"></svg>
+      <div class="leyenda" id="leyenda" aria-live="polite">
+        <p class="t-eyebrow tinta" id="legTit">Purificadoras por hexágono de 500 m</p>
+        <div class="leg-row" id="legRow">
+          <span><i style="background:var(--intensidad-1)"></i>1</span>
+          <span><i style="background:var(--intensidad-2)"></i>2</span>
+          <span><i style="background:var(--intensidad-3)"></i>3–4</span>
+          <span><i style="background:var(--intensidad-4)"></i>5–6</span>
+          <span><i style="background:var(--intensidad-5)"></i>7+</span>
+        </div>
+      </div>
+      <div class="zoomui" id="zoomui" aria-label="Controles del mapa">
+        <button data-z="in" title="Acercar" aria-label="Acercar">+</button>
+        <button data-z="out" title="Alejar" aria-label="Alejar">−</button>
+        <button data-z="neza" title="Volver a Neza" aria-label="Volver a Neza">Neza</button>
+        <button data-z="zmvm" title="Ver toda la ZMVM" aria-label="Ver toda la ZMVM">ZMVM</button>
+      </div>
+      <p class="atribucion" id="atribucion" hidden><a href="https://www.maptiler.com/copyright/" target="_blank" rel="noopener">© MapTiler</a> <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a></p>
+      <p class="zoomhint" id="zoomhint">Arrastra para moverte · ⌘/Ctrl + rueda para zoom</p>
+    </div>
+    <div class="tip" id="tip" role="tooltip"></div>
+    <!-- Piloto Mapillary: "Así se ve" (js/mapillary.js) -->
+    <aside class="mly" id="mly" aria-live="polite">
+      <button class="mly-cerrar" type="button" aria-label="Cerrar">×</button>
+      <p class="t-eyebrow media">Así se ve</p>
+      <p class="mly-nombre"></p>
+      <p class="mly-lugar t-caption media"></p>
+      <div class="mly-foto"><img class="mly-img" alt="Foto de calle cercana a la purificadora"></div>
+      <p class="mly-meta t-coordenada media"></p>
+    </aside>
+    <img class="ref" id="ref" src="ref/p01.png" alt="" hidden>
+  </div>
+
+    <!-- PANTALLA 02d · Bivariado-transicion (Figma 59:23). Capa que se abre desde Neza (ver js/p02.js) -->
+    <div id="p02d" class="capa-p02" aria-label="13 purificadoras por kilómetro cuadrado, la densidad más alta de la ZMVM">
+      <div class="p02-fondo" aria-hidden="true"></div>
+      <div class="frame" data-frame>
+        <svg class="textura" viewBox="0 0 985 1300" aria-hidden="true"></svg>
+        <div class="bloque-13">
+          <p class="t-cifra-xxl cifra-13">13</p>
+          <p class="t-destacado pie-13">Purificadoras por km²,<br>la densidad más alta de la ZMVM</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- PANTALLA 02f · Bivariado (Figma 45:2). Capa que se disuelve sobre la 02d (ver js/p02f.js) -->
+    <div id="p02f" class="capa-p02f" aria-label="Mapa bivariado: densidad de población y purificadoras por habitante, por AGEB">
+      <div class="frame" data-frame>
+        <h2 class="t-display tinta abs titulo02f" style="top:96px;width:464px">No es solo que<br>haya mucha gente</h2>
+        <p class="t-lead tinta abs lead02f" style="top:256px;width:464px">Ahora veamos dentro de cada municipio, AGEB por AGEB (Áreas Geoestadísticas Básicas del INEGI: grupos de 1 a 50 manzanas delimitados por calles). Si tomamos solo las AGEB más densas, en Neza 8 de cada 10 están entre las de más purificadoras por habitante. En Cuauhtémoc, igual de densas, son menos de 1 de cada 10. No es solo que haya más gente: con la misma cantidad de vecinos, de este lado del valle hay más purificadoras.</p>
+        <div class="abs cifra02f" style="top:550px" data-step="cifra2">
+          <p class="t-cifra-xl dato">8.3</p>
+          <p class="t-leyenda-cifra pie">purificadoras por cada 10 mil habitantes en Neza. 2.º lugar de 84 municipios.</p>
+        </div>
+        <p class="t-caption media abs nota02f" style="top:704px">«Más densas»: el tercio de AGEB urbanas con mayor densidad de población de la ZMVM (más de 17,700 hab./km²). «Más purificadoras por habitante»: 5.3 o más por cada 10 mil habitantes, cerca de una por cada 1,900 personas; es la mitad alta de las AGEB que tienen al menos una. Si no hubiera relación entre densidad y purificadoras, se esperaría alrededor de 33 %. El 8.3 compara municipios; el mapa compara AGEB dentro de ellos. Tezoyuca no aparece porque no tiene AGEB en el tercio más denso. Población por AGEB: Censo 2020; por municipio: Encuesta Intercensal 2025.</p>
+        <p class="t-coordenada media abs fuente02f" style="top:888px">Fuente: INEGI, DENUE 05/2026 (SCIAN 312112); Censo 2020 por AGEB; Encuesta Intercensal 2025 (población municipal); Marco Geoestadístico 2025.</p>
+
+        <div class="mapbox02f">
+          <svg class="mapa02f" viewBox="0 0 708 773" aria-label="Mapa bivariado de AGEB de la ZMVM"></svg>
+          <div class="zoomui" id="zoomui02f" aria-label="Controles del mapa">
+            <button data-z="in" title="Acercar" aria-label="Acercar">+</button>
+            <button data-z="out" title="Alejar" aria-label="Alejar">−</button>
+            <button data-z="neza" title="Volver a Neza" aria-label="Volver a Neza">Neza</button>
+            <button data-z="zmvm" title="Ver toda la ZMVM" aria-label="Ver toda la ZMVM">ZMVM</button>
+          </div>
+          <p class="zoomhint zoomhint02f">Arrastra para moverte · ⌘/Ctrl + rueda para zoom</p>
+        </div>
+        <div class="tip" id="tip02f" role="tooltip"></div>
+
+        <div class="ley02f" aria-label="Leyenda: densidad de población (filas) por purificadoras por 10 mil habitantes (columnas)">
+          <div class="ley02f-caja" role="group" aria-label="Filtrar el mapa por clase">
+            <button type="button" data-c="31" style="left:36px;top:14px" aria-pressed="false" aria-label="Mostrar solo AGEB con densidad alta y sin purificadoras"></button><button type="button" data-c="32" style="left:62px;top:14px" aria-pressed="false" aria-label="Mostrar solo AGEB con densidad alta y purificadoras medias"></button><button type="button" data-c="33" style="left:88px;top:14px" aria-pressed="false" aria-label="Mostrar solo AGEB con densidad alta y purificadoras altas"></button>
+            <button type="button" data-c="21" style="left:36px;top:40px" aria-pressed="false" aria-label="Mostrar solo AGEB con densidad media y sin purificadoras"></button><button type="button" data-c="22" style="left:62px;top:40px" aria-pressed="false" aria-label="Mostrar solo AGEB con densidad media y purificadoras medias"></button><button type="button" data-c="23" style="left:88px;top:40px" aria-pressed="false" aria-label="Mostrar solo AGEB con densidad media y purificadoras altas"></button>
+            <button type="button" data-c="11" style="left:36px;top:66px" aria-pressed="false" aria-label="Mostrar solo AGEB con densidad baja y sin purificadoras"></button><button type="button" data-c="12" style="left:62px;top:66px" aria-pressed="false" aria-label="Mostrar solo AGEB con densidad baja y purificadoras medias"></button><button type="button" data-c="13" style="left:88px;top:66px" aria-pressed="false" aria-label="Mostrar solo AGEB con densidad baja y purificadoras altas"></button>
+          </div>
+          <svg class="ley02f-clic mano-clic" viewBox="-3 -3 61 88" aria-hidden="true"><path fill-rule="evenodd" d="M31.0985 16.3253C30.9685 16.9753 31.4385 17.6153 32.0985 17.6153C32.5385 17.6153 32.9385 17.3153 33.0285 16.8853C33.1985 16.0853 33.2985 15.2553 33.3185 14.4053C33.5385 6.67527 27.4485 0.225272 19.7185 0.00527178C11.9885 -0.204728 5.54846 5.88527 5.32846 13.6153C5.21846 17.6953 6.84846 21.4053 9.55846 24.0453C10.1885 24.6553 11.1685 24.1753 11.1685 23.2953C11.1685 22.9953 11.0385 22.7053 10.8285 22.4953C8.57846 20.2453 7.22846 17.1053 7.31846 13.6753C7.50846 7.05527 13.0285 1.83527 19.6485 2.01527C26.2685 2.20527 31.4885 7.72527 31.3085 14.3453C31.2885 15.0253 31.2185 15.6853 31.0885 16.3253H31.0985ZM12.4585 40.7553L14.1985 43.8253V45.6153C14.1985 46.1653 14.6485 46.6153 15.1985 46.6153C15.7885 46.6153 16.1985 46.1553 16.1985 45.6153V30.6153V15.1153C16.1985 13.1853 17.7685 11.6153 19.6985 11.6153C21.6285 11.6153 23.1985 13.1853 23.1985 15.1153V36.6153C23.1985 37.1653 23.6485 37.6153 24.1985 37.6153C24.7485 37.6153 25.1985 37.1653 25.1985 36.6153V23.8253L26.5285 22.6353C27.2385 22.0053 28.1685 21.6153 29.1985 21.6153C31.4085 21.6153 33.1985 23.4053 33.1985 25.6153V41.6153C33.1985 42.1653 33.6485 42.6153 34.1985 42.6153C34.7485 42.6153 35.1985 42.1653 35.1985 41.6153V30.8253L36.5285 29.6353C37.2385 29.0053 38.1685 28.6153 39.1985 28.6153C41.4085 28.6153 43.1985 30.4053 43.1985 32.6153V46.6153C43.1985 47.1653 43.6485 47.6153 44.1985 47.6153C44.7485 47.6153 45.1985 47.1653 45.1985 46.6153V35.8253L46.5285 34.6353C47.2385 34.0053 48.1685 33.6153 49.1985 33.6153C51.4085 33.6153 53.1985 35.4053 53.1985 37.6153V54.6153C53.1985 54.6853 53.1985 54.7553 53.1985 54.8253V54.8953V54.9653C53.2185 55.9253 53.1985 56.9453 53.1485 58.0153V58.0653V58.1153C53.1485 69.9953 43.5385 79.6153 31.6785 79.6153C22.4485 79.6153 14.5685 73.7753 11.5385 65.5853L11.5085 65.5153L11.4785 65.4453L2.50846 45.8453C1.21846 43.0353 2.45846 39.7153 5.26846 38.4353C7.92846 37.2153 11.0485 38.2653 12.4585 40.7553ZM35.1985 28.1453C35.7785 27.6253 36.4485 27.2253 37.1985 26.9553C37.8285 26.7353 38.4985 26.6153 39.1985 26.6153C41.8985 26.6153 44.1785 28.3953 44.9285 30.8453C45.0985 31.4053 45.1985 31.9953 45.1985 32.6153V33.1453C45.4085 32.9553 45.6385 32.7753 45.8785 32.6153C46.2785 32.3453 46.7085 32.1353 47.1685 31.9653C47.7985 31.7353 48.4885 31.6153 49.1985 31.6153C52.5085 31.6153 55.1985 34.3053 55.1985 37.6153V54.6153C55.1985 54.7153 55.1985 54.8253 55.1985 54.9253C55.2185 55.9353 55.1985 56.9953 55.1485 58.1153C55.1485 71.0953 44.6385 81.6153 31.6785 81.6153C21.5785 81.6153 12.9785 75.2353 9.65846 66.2753L0.688456 46.6753C-1.05154 42.8653 0.618456 38.3553 4.43846 36.6053C7.07846 35.3953 10.0385 35.8253 12.1985 37.4653C12.9985 38.0753 13.6785 38.8453 14.1985 39.7553V15.1153C14.1985 12.0753 16.6585 9.61527 19.6985 9.61527C22.7385 9.61527 25.1985 12.0753 25.1985 15.1153V17.6153V21.1453C25.7785 20.6253 26.4485 20.2253 27.1985 19.9553C27.8285 19.7353 28.4985 19.6153 29.1985 19.6153C32.5085 19.6153 35.1985 22.3053 35.1985 25.6153V28.1453Z"/></svg>
+          <p class="t-caption media ley02f-eje ley02f-x">Purificadoras por cada 10 mil hab. →</p>
+          <p class="t-caption media ley02f-eje ley02f-y">Densidad →</p>
+          <p class="t-caption media ley02f-nota">Fila de arriba: el tercio de<br>AGEB más densas.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- PANTALLA 03 · Comercio de barrio (Figma 84:30). Cambio de texto y fundido del mapa (ver js/p03.js) -->
+    <div id="p03" class="capa-p03" aria-label="Purificadoras por cada 100 negocios de barrio">
+      <div class="frame" data-frame>
+        <h2 class="t-display tinta abs titulo03" style="top:96px;width:464px">Tampoco es el<br>comercio de barrio</h2>
+        <p class="t-lead tinta abs lead03" style="top:256px;width:464px">Neza es muy de comercio de barrio: abarrotes, tortillerías, panaderías, farmacias, papelerías.<br>Pero si medimos las purificadoras contra ese mismo comercio, Neza sigue en primer lugar: 3.7 por cada 100 negocios de barrio. Las tiendas de barrio superan a las de la CDMX entre 1.3 y 1.5 veces por cada 100 negocios; las purificadoras, 2.3 veces.</p>
+        <div class="abs cifra03" style="top:500px">
+          <p class="t-cifra-xl dato">3.7</p>
+          <p class="t-leyenda-cifra pie">de cada 100 negocios de barrio son purificadoras.</p>
+        </div>
+        <p class="t-coordenada media abs fuente03" style="top:888px"><b>Fuente:</b> INEGI, DENUE 05/2026; cálculo propio del cociente de localización.</p>
+        <div class="mapbox03">
+          <svg class="mapa03" viewBox="0 0 708 773" aria-label="Malla de hexágonos de 500 m: en azul, los que tienen 3 o más purificadoras"></svg>
+          <div class="zoomui" id="zoomui03" aria-label="Controles del mapa">
+            <button data-z="in" title="Acercar" aria-label="Acercar">+</button>
+            <button data-z="out" title="Alejar" aria-label="Alejar">−</button>
+            <button data-z="neza" title="Volver a Neza" aria-label="Volver a Neza">Neza</button>
+            <button data-z="zmvm" title="Ver toda la ZMVM" aria-label="Ver toda la ZMVM">ZMVM</button>
+          </div>
+          <p class="zoomhint zoomhint03">Arrastra para moverte · ⌘/Ctrl + rueda para zoom</p>
+          <div class="ley03" aria-label="Leyenda: purificadoras por cada 100 negocios de barrio">
+            <p class="t-caption media">Purificadoras por cada 100 negocios de barrio</p>
+            <div class="ley03-rampa" role="group" aria-label="Filtrar el mapa por clase"><button type="button" data-c="1" class="c1" aria-pressed="false" aria-label="Mostrar solo hexágonos sin purificadoras"></button><button type="button" data-c="2" class="c2" aria-pressed="false" aria-label="Mostrar solo hasta 2 por cada 100 negocios"></button><button type="button" data-c="3" class="c3" aria-pressed="false" aria-label="Mostrar solo 2 a 3"></button><button type="button" data-c="4" class="c4" aria-pressed="false" aria-label="Mostrar solo 3 a 4.5"></button><button type="button" data-c="5" class="c5" aria-pressed="false" aria-label="Mostrar solo 4.5 a 6"></button><button type="button" data-c="6" class="c6" aria-pressed="false" aria-label="Mostrar solo más de 6"></button><svg class="ley03-clic mano-clic" viewBox="-3 -3 61 88" aria-hidden="true"><path fill-rule="evenodd" d="M31.0985 16.3253C30.9685 16.9753 31.4385 17.6153 32.0985 17.6153C32.5385 17.6153 32.9385 17.3153 33.0285 16.8853C33.1985 16.0853 33.2985 15.2553 33.3185 14.4053C33.5385 6.67527 27.4485 0.225272 19.7185 0.00527178C11.9885 -0.204728 5.54846 5.88527 5.32846 13.6153C5.21846 17.6953 6.84846 21.4053 9.55846 24.0453C10.1885 24.6553 11.1685 24.1753 11.1685 23.2953C11.1685 22.9953 11.0385 22.7053 10.8285 22.4953C8.57846 20.2453 7.22846 17.1053 7.31846 13.6753C7.50846 7.05527 13.0285 1.83527 19.6485 2.01527C26.2685 2.20527 31.4885 7.72527 31.3085 14.3453C31.2885 15.0253 31.2185 15.6853 31.0885 16.3253H31.0985ZM12.4585 40.7553L14.1985 43.8253V45.6153C14.1985 46.1653 14.6485 46.6153 15.1985 46.6153C15.7885 46.6153 16.1985 46.1553 16.1985 45.6153V30.6153V15.1153C16.1985 13.1853 17.7685 11.6153 19.6985 11.6153C21.6285 11.6153 23.1985 13.1853 23.1985 15.1153V36.6153C23.1985 37.1653 23.6485 37.6153 24.1985 37.6153C24.7485 37.6153 25.1985 37.1653 25.1985 36.6153V23.8253L26.5285 22.6353C27.2385 22.0053 28.1685 21.6153 29.1985 21.6153C31.4085 21.6153 33.1985 23.4053 33.1985 25.6153V41.6153C33.1985 42.1653 33.6485 42.6153 34.1985 42.6153C34.7485 42.6153 35.1985 42.1653 35.1985 41.6153V30.8253L36.5285 29.6353C37.2385 29.0053 38.1685 28.6153 39.1985 28.6153C41.4085 28.6153 43.1985 30.4053 43.1985 32.6153V46.6153C43.1985 47.1653 43.6485 47.6153 44.1985 47.6153C44.7485 47.6153 45.1985 47.1653 45.1985 46.6153V35.8253L46.5285 34.6353C47.2385 34.0053 48.1685 33.6153 49.1985 33.6153C51.4085 33.6153 53.1985 35.4053 53.1985 37.6153V54.6153C53.1985 54.6853 53.1985 54.7553 53.1985 54.8253V54.8953V54.9653C53.2185 55.9253 53.1985 56.9453 53.1485 58.0153V58.0653V58.1153C53.1485 69.9953 43.5385 79.6153 31.6785 79.6153C22.4485 79.6153 14.5685 73.7753 11.5385 65.5853L11.5085 65.5153L11.4785 65.4453L2.50846 45.8453C1.21846 43.0353 2.45846 39.7153 5.26846 38.4353C7.92846 37.2153 11.0485 38.2653 12.4585 40.7553ZM35.1985 28.1453C35.7785 27.6253 36.4485 27.2253 37.1985 26.9553C37.8285 26.7353 38.4985 26.6153 39.1985 26.6153C41.8985 26.6153 44.1785 28.3953 44.9285 30.8453C45.0985 31.4053 45.1985 31.9953 45.1985 32.6153V33.1453C45.4085 32.9553 45.6385 32.7753 45.8785 32.6153C46.2785 32.3453 46.7085 32.1353 47.1685 31.9653C47.7985 31.7353 48.4885 31.6153 49.1985 31.6153C52.5085 31.6153 55.1985 34.3053 55.1985 37.6153V54.6153C55.1985 54.7153 55.1985 54.8253 55.1985 54.9253C55.2185 55.9353 55.1985 56.9953 55.1485 58.1153C55.1485 71.0953 44.6385 81.6153 31.6785 81.6153C21.5785 81.6153 12.9785 75.2353 9.65846 66.2753L0.688456 46.6753C-1.05154 42.8653 0.618456 38.3553 4.43846 36.6053C7.07846 35.3953 10.0385 35.8253 12.1985 37.4653C12.9985 38.0753 13.6785 38.8453 14.1985 39.7553V15.1153C14.1985 12.0753 16.6585 9.61527 19.6985 9.61527C22.7385 9.61527 25.1985 12.0753 25.1985 15.1153V17.6153V21.1453C25.7785 20.6253 26.4485 20.2253 27.1985 19.9553C27.8285 19.7353 28.4985 19.6153 29.1985 19.6153C32.5085 19.6153 35.1985 22.3053 35.1985 25.6153V28.1453Z"/></svg></div>
+            <div class="ley03-etq t-caption media" aria-hidden="true"><span>0</span><span>≤2</span><span>2–3</span><span>3–4.5</span><span>4.5–6</span><span>6+</span></div>
+            <p class="t-caption media ley03-nota"><i class="c0"></i>Menos de 20 negocios de barrio: no se calcula</p>
+          </div>
+        </div>
+        <div class="tip" id="tip03" role="tooltip"></div>
+      </div>
+    </div>
+    <!-- PANTALLA 05 · Lago, intro "¿Qué hay debajo?" (Figma 111:33). Llega desde el hexágono azul de la 03 (ver js/p05.js) -->
+    <div id="p05" class="capa-p05" aria-label="¿Qué hay debajo? Mapa del lago de Texcoco hacia 1519">
+      <div class="frame" data-frame>
+        <svg class="mapa05" aria-hidden="true"></svg>
+      </div>
+      <div class="velo05" aria-hidden="true"></div>
+      <div class="frame" data-frame-texto>
+        <div class="velo-izq05" aria-hidden="true"></div>
+        <h2 class="t-display titulo05">¿Qué hay debajo?</h2>
+        <!-- 05 · Lago-B y C (Figma 112:73 y 112:120): el mapa queda tenue y entra el texto -->
+        <h2 class="t-display tinta abs titulo05b" style="top:96px;width:464px">Donde hubo un lago,<br>hoy se compra<br>el agua</h2>
+        <div class="t-lead tinta abs lead05" style="top:314px;width:464px"><p>Neza está sobre el lecho del antiguo lago de Texcoco. Al desecarse, sus terrenos se fraccionaron a finales de los treinta y desde los cuarenta se vendieron en lotes muy baratos.</p><p>En 1963 nació oficialmente el municipio. Primero llegaron las casas, pero el agua y el drenaje vinieron hasta después.</p></div>
+        <div class="abs cifra05" style="top:610px">
+          <p class="t-cifra-xl dato">1963</p>
+          <p class="t-leyenda-cifra pie">el año en que oficialmente se fundó Nezahualcóyotl</p>
+        </div>
+        <p class="t-coordenada media abs fuente05" style="top:888px"><b>Fuente:</b> Castillo Oropeza (2018), tesis UAM; fundación: 23 de abril de 1963. Extensión del lago hacia 1519: CentroGeo (CONACYT) e IPDP, 2017.</p>
+      </div>
+      <p class="atribucion05" hidden><a href="https://www.maptiler.com/copyright/" target="_blank" rel="noopener">© MapTiler</a> <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a></p>
+    </div>
+    <!-- PANTALLA 06 · Suelo (Figma 84:32). Llega con el zoom a Neza de la 05 (ver js/p06.js) -->
+    <div id="p06" class="capa-p06" aria-label="El suelo se hunde: zonas de hundimiento en la ZMVM">
+      <div class="frame" data-frame>
+        <h2 class="t-display tinta abs titulo06" style="top:96px;width:464px">El suelo se hunde</h2>
+        <div class="t-lead tinta abs lead06" style="top:198px;width:464px">
+          <p>Un lago desecado deja arcilla: cuando le sacas el agua, se compacta como una esponja exprimida y ya no vuelve.</p>
+          <p>Eso pasa bajo Neza. El agua que se bombea del subsuelo deja huecos que la arcilla cierra al apretarse, y el suelo baja. No es parejo: entre 2021 y 2023, en la zona de Neza se midieron hasta 39 cm al año.</p>
+        </div>
+        <p class="t-cifra-xl dato abs cifra06" style="top:500px" aria-label="39 centímetros al año"><span class="n">0</span><span class="u">cm/año</span></p>
+        <p class="t-leyenda-cifra abs pie06" style="top:596px">Hundimiento máximo medido en Neza (2021–2023), de los más altos de la ZMVM</p>
+        <p class="t-coordenada media abs fuente06" style="top:860px"><b>Fuente:</b> INEGI, <i>Distribución espacial y magnitud de la subsidencia en la Ciudad de México en 2022</i> (Sentinel-1, nov. 2021 – mar. 2023). Superficie de Neza por acuífero: Platas-López y Cruz-Mejía (FES Aragón, UNAM) y cálculo propio, con límites de acuíferos (CONAGUA) y municipales (INEGI).</p>
+        <!-- 06a · Tubería (Figma 84:33): mismo mapa de la 06, con los pozos de ODAPAS -->
+        <h2 class="t-display tinta abs titulo06a" style="top:96px;width:464px">Tuberías sí,<br>pero agua no</h2>
+        <div class="t-lead tinta abs lead06a" style="top:256px;width:464px">
+          <p>Cuando el suelo se hunde de forma desigual, la red se daña: tuberías fracturadas, pozos con daño estructural y fugas.</p>
+          <p>El 99.9&nbsp;% de las viviendas tiene tubería, pero el 44&nbsp;% no recibe agua todos los días.* Y el 52&nbsp;% reporta grietas en techos o paredes.*</p>
+        </div>
+        <p class="t-cifra-xl dato abs cifra06a" style="top:500px" aria-label="52 por ciento"><span class="n">0</span>%</p>
+        <p class="t-leyenda-cifra abs pie06a" style="top:596px">de las viviendas reporta grietas en techos o paredes.</p>
+        <p class="t-caption media abs nota06a" style="top:666px;width:586px">* Estimación propia con las 104 viviendas de Neza en la muestra de la ENIGH 2024 (P14, días a la semana que llega el agua; problemas de la vivienda). Sin agua diaria: 44&nbsp;% (IC 95&nbsp;%: 25–63&nbsp;%). Grietas en techos o paredes: 52&nbsp;% (IC 95&nbsp;%: 41–63&nbsp;%). La ENIGH solo es representativa a nivel nacional y estatal: las cifras dimensionan el problema, no son una estimación municipal.</p>
+        <p class="t-coordenada media abs fuente06a" style="top:860px;width:586px"><b>Fuente:</b> Tubería: INEGI, Intercensal 2025. Días con agua y grietas: INEGI, ENIGH 2024 (cálculo propio). Pozos: ODAPAS, ubicación aproximada (Peralta Hernández, tesina UAM; OpenStreetMap; prensa 2026).</p>
+        <div class="tip" id="tip06" role="tooltip"></div>
+        <div class="velo06" aria-hidden="true"></div>
+        <div class="mapbox06">
+          <svg class="mapa06" viewBox="-1212 -377 2400 1440" aria-label="Zonas de hundimiento: de azul claro (2 a 10 cm al año) a rojo oscuro (35 cm o más)"></svg>
+          <div class="ley06" aria-label="Leyenda: hundimiento del suelo en centímetros al año">
+            <p class="t-caption media">Hundimiento del suelo (cm/año)</p>
+            <ul>
+              <li data-z="2"><i class="z2"></i>2 a 10</li>
+              <li data-z="10"><i class="z10"></i>10 a 20</li>
+              <li data-z="20"><i class="z20"></i>20 a 30</li>
+              <li data-z="30"><i class="z30"></i>30 a 35</li>
+              <li data-z="35"><i class="z35"></i>35 o más</li>
+            </ul>
+          </div>
+          <div class="zoomui zoomui06" id="zoomui06" aria-label="Controles del mapa">
+            <button data-z="in" title="Acercar" aria-label="Acercar">+</button>
+            <button data-z="out" title="Alejar" aria-label="Alejar">−</button>
+            <button data-z="neza" title="Volver a Neza" aria-label="Volver a Neza">Neza</button>
+            <button data-z="zmvm" title="Ver toda la ZMVM" aria-label="Ver toda la ZMVM">ZMVM</button>
+          </div>
+          <p class="zoomhint zoomhint06">Arrastra para moverte · ⌘/Ctrl + rueda para zoom</p>
+          <p class="atribucion06" hidden><a href="https://www.maptiler.com/copyright/" target="_blank" rel="noopener">© MapTiler</a> <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a></p>
+        </div>
+      </div>
+    </div>
+    <div id="p06b" class="capa-p06b" aria-label="Dos acuíferos bajo Neza: balance de los acuíferos de la ZMVM">
+      <div class="frame" data-frame>
+        <div class="fondo06b" aria-hidden="true"></div>
+        <div class="mapbox06b">
+          <svg class="mapa06b" viewBox="-1212 -377 2400 1440" aria-label="Acuíferos de la ZMVM según su balance: grises con déficit, azules con agua disponible"></svg>
+        </div>
+        <div class="velo06b" aria-hidden="true"></div>
+        <h2 class="t-display tinta abs titulo06b" style="top:96px;width:464px">Dos acuíferos<br>bajo Neza</h2>
+        <div class="t-lead tinta abs lead06b" style="top:256px;width:464px">
+          <p>Bajo Neza hay dos acuíferos: el de Texcoco, bajo el 57&nbsp;% del municipio, y el de la Zona Metropolitana de la Ciudad de México, bajo el 43&nbsp;%.</p>
+          <p>Los dos están en déficit. Y no son la excepción: los cuatro acuíferos que cubren tres cuartas partes de la zona metropolitana (CDMX, Texcoco, Cuautitlán-Pachuca y Chalco-Amecameca) tienen más agua concesionada de la que se recarga.</p>
+        </div>
+        <p class="t-cifra-xl dato abs cifra06b" style="top:668px" aria-label="menos 630">0</p>
+        <p class="t-leyenda-cifra abs pie06b" style="top:764px">millones de m³ al año: déficit sumado de los dos acuíferos de Neza (480 + 150)</p>
+        <p class="t-coordenada media abs fuente06b" style="top:860px;width:586px"><b>Fuente:</b> CONAGUA, disponibilidad media anual de agua subterránea (DOF 09/11/2023) y delimitación de acuíferos (SIGA). Superficie de Neza por acuífero: Platas-López y Cruz-Mejía (FES Aragón, UNAM) y cálculo propio, con límites de acuíferos (CONAGUA) y municipales (INEGI).</p>
+        <div class="ley06b abs" aria-label="Leyenda: balance del acuífero en hectómetros cúbicos al año">
+          <p class="t-caption media">Balance del acuífero (millones de m³/año)</p>
+          <ul>
+            <li><i style="background:#1f5fbf"></i>Disponible: 20 o más</li>
+            <li><i style="background:#a9c4ea"></i>Disponible: menos de 20</li>
+            <li><i style="background:#dfe3e8"></i>Déficit: menos de 10</li>
+            <li><i style="background:#bcc3cc"></i>Déficit: 10 a 100</li>
+            <li><i style="background:#949ca8"></i>Déficit: 100 a 300</li>
+            <li><i style="background:#68707c"></i>Déficit: más de 300</li>
+          </ul>
+        </div>
+        <div class="tip" id="tip06b" role="tooltip"></div>
+      </div>
+    </div>
+    <div id="p08" class="capa-p08" aria-label="Las huellas: tubería, cisterna, tinaco, pipa y garrafón en una casa de Neza">
+      <div class="frame" data-frame>
+        <div class="fondo08" aria-hidden="true"><i class="e1"></i><i class="e2"></i><i class="e3"></i><i class="e4"></i><i class="e5"></i><i class="e6"></i><i class="e7"></i></div>
+        <div class="casa08-wrap" role="img" aria-label="Corte de una casa de Neza con tubería, cisterna, tinaco, pipa y garrafón"></div>
+        <h2 class="t-display abs titulo08" style="top:96px">Las huellas</h2>
+        <p class="t-lead abs lead08" style="top:198px;width:420px">Casi todas las casas de Neza tienen tubería, pero el agua no llega todos los días. Por eso se guarda en cisternas, se pide pipa cuando se acaba y, para tomar, se compra garrafón.</p>
+        <div class="paso08" data-k="tuberia">
+          <p class="t-cifra-xl abs cifra08" style="top:500px">44 %</p>
+          <p class="t-leyenda-cifra abs pie08" style="top:596px;width:383px">de las viviendas de Neza no recibe agua todos los días,<br>aunque el 99.9&nbsp;% tiene tubería.</p>
+        </div>
+        <div class="paso08" data-k="cisterna">
+          <p class="t-cifra-xl abs cifra08" style="top:500px">87 %</p>
+          <p class="t-leyenda-cifra abs pie08" style="top:596px">de las viviendas de Neza tiene cisterna, 3.er lugar de 84 en la ZMVM.<br>En la mitad de los municipios, menos del 38&nbsp;%.</p>
+        </div>
+        <div class="paso08" data-k="tinaco">
+          <p class="t-cifra-xl abs cifra08" style="top:500px">93 %</p>
+          <p class="t-leyenda-cifra abs pie08" style="top:596px;width:420px">de las viviendas de Neza tiene tinaco, más de 9 de cada 10.</p>
+        </div>
+        <div class="paso08" data-k="pipa">
+          <p class="t-cifra-xl abs cifra08" style="top:500px">$0.25–</p>
+          <p class="t-cifra-xl abs cifra08" style="top:596px">0.35</p>
+          <p class="t-leyenda-cifra abs pie08" style="top:688px;width:420px">por litro cuesta el agua de pipa (de $250 a $350 por 1,000&nbsp;L)</p>
+        </div>
+        <div class="paso08" data-k="garrafon">
+          <p class="t-cifra-xl abs cifra08" style="top:500px">$20–30</p>
+          <p class="t-leyenda-cifra abs pie08" style="top:596px">por garrafón de 20&nbsp;L de purificadora</p>
+          <p class="t-cifra-xl abs cifra08" style="top:684px">$55–70</p>
+          <p class="t-leyenda-cifra abs pie08" style="top:780px">por garrafón de 20&nbsp;L de marca</p>
+        </div>
+        <p class="t-coordenada abs fuente08" style="top:850px;width:486px">Fuentes: INEGI, Encuesta Intercensal 2025 y ENIGH 2024 (cálculo propio). Pipa: N+ y El Independiente (2026), precios reportados por vecinos de Neza, no un promedio municipal. Garrafón de purificadora: Milenio (2025), El Heraldo de México (dic. 2025) y levantamiento propio de precios; de marca: precios de Walmart y HEB (2026). Ilustración basada en fotos de Neza.</p>
+      </div>
+    </div>
+    <div id="p10" class="capa-p10" aria-label="¿Y si se captara la lluvia? Sistemas de captación de lluvia instalados en la CDMX, 2019–2024">
+      <div class="frame" data-frame>
+        <svg class="mapa10 kernel10" aria-hidden="true"></svg>
+        <canvas class="mapa10 puntos10" aria-hidden="true"></canvas>
+        <svg class="mapa10 limites10" role="img" aria-label="Mapa de la ZMVM: densidad de sistemas de captación de lluvia en la CDMX; Neza, sin sistemas en viviendas"></svg>
+        <h2 class="t-display tinta abs titulo10" style="top:96px">¿Y si se captara la lluvia?</h2>
+        <p class="t-lead tinta abs lead10" style="top:198px">En la Ciudad de México se instalaron 73,021 sistemas para captar lluvia en casas entre 2019 y 2024. En 2024 llegaron por primera vez a Iztacalco y Venustiano Carranza, vecinas de Neza. En Neza, el programa del Estado de México solo los puso en cuatro centros de salud, pero ninguno en casas.</p>
+        <p class="t-eyebrow dato abs anio10" style="top:404px" aria-live="off">2019</p>
+        <p class="t-cifra-xl dato abs cifra10 cuenta" style="top:430px">0</p>
+        <p class="t-leyenda-cifra abs pie10 datos" style="top:526px">sistemas con ubicación en Datos Abiertos CDMX (2023 no está publicado)</p>
+        <p class="t-leyenda-cifra abs pie10 oficial" style="top:526px">sistemas instalados en viviendas de la CDMX, 2019–2024</p>
+        <p class="t-cifra-xl dato abs cifra10 cero" style="top:583px">0</p>
+        <p class="t-leyenda-cifra abs pie10 neza" style="top:679px">en viviendas de Neza con el programa estatal;<br>4 en centros de salud</p>
+        <p class="t-coordenada media abs fuente10" style="top:862px">Fuentes: SEDEMA CDMX, Cosecha de Lluvia: evaluaciones internas 2022 y 2023 y padrón 2024; mapa: Datos Abiertos CDMX, Sistemas de Captación de Agua de Lluvia 2019–2024, sin 2023 (consulta: 2 dic. 2026); CAEM, Sistemas de Captación de Agua Pluvial (2025–2026); CONAGUA, acuíferos 0901 y 1507 (DOF 09/11/2023); INEGI, Marco Geoestadístico 2025. Retícula: 1.7 millones de m³ captados (2019–2024), según el manual de SEDEMA (2024), frente a 630 millones de m³ de déficit al año (480 + 150).</p>
+        <p class="t-lead tinta abs lead10b" style="top:198px">Desde 2019, los sistemas de captación de lluvia instalados en casas de la Ciudad de México han juntado más de 1,700 millones de litros. Suena a mucho, pero los dos acuíferos que están debajo de Neza tienen concesionada cada año unos 630 mil millones de litros más de los que se recargan.</p>
+        <p class="t-cifra-xl dato abs cifra10b" style="top:180px;left:813px;width:auto;white-space:nowrap">1&nbsp;día</p>
+        <p class="abs pie10b" style="top:282px;left:813px">Es lo que cubriría toda la lluvia captada en cinco años frente al déficit de un año.</p>
+        <p class="t-small tinta abs nota10b" style="top:813px">Equivalencia, no reposición: la lluvia se usa en casa y no recarga los acuíferos.</p>
+        <div class="tip" id="tip10" role="tooltip"></div>
+      </div>
+    </div>
+    <div id="p11a" class="capa-p11a" aria-label="¿Por qué tantas purificadoras? Posibles causas encadenadas">
+      <div class="frame" data-frame>
+        <div class="fondo08" aria-hidden="true"><i class="e1"></i><i class="e2"></i><i class="e3"></i><i class="e4"></i><i class="e5"></i><i class="e6"></i></div>
+        <h2 class="t-display abs titulo11a" style="top:96px;width:464px">¿Por qué tantas purificadoras?</h2>
+        <div class="t-lead abs lead11a" style="top:256px;width:464px">
+          <p>Hay varias posibles causas de por qué Neza tiene tantas purificadoras. Ninguna lo explica por sí sola, lo más probable es que sean varias a la vez.</p>
+          <p>No son causas comprobadas ni las únicas, pero ayudan a entender por qué el problema es tan visible en Neza.</p>
+        </div>
+        <div class="causa11a c-fuente" style="left:690px;top:190px"><h3 class="t-h3">Fuente</h3><p>Neza está sobre dos acuíferos con déficit: Texcoco (150 millones de m³/año) y CDMX (480). 9 pozos municipales con daño estructural.</p></div>
+        <div class="causa11a c-red" style="left:979px;top:190px"><h3 class="t-h3">Red</h3><p>Fugas y cortes constantes por reparaciones, algunos debidos a los hundimientos.</p></div>
+        <div class="causa11a c-agua" style="left:1268px;top:190px"><h3 class="t-h3">Agua en casa</h3><p>Llega a ratos (44&nbsp;%), a veces con sabor u olor que preocupa a quien la recibe.</p></div>
+        <div class="causa11a c-hogar" style="left:1276px;top:403px"><h3 class="t-h3">Hogar</h3><p>Tinaco y cisterna para almacenar. Solicitar pipa cuando hay desabasto y comprar garrafón para beber.</p></div>
+        <div class="causa11a c-negocio" style="left:981px;top:403px"><h3 class="t-h3">Negocio de periferia</h3><p>Micronegocio y autoempleo, en un mercado informal poco regulado: cadena pozo → pipa → purificadora.</p></div>
+        <div class="causa11a c-precio" style="left:689px;top:403px"><h3 class="t-h3">Precio</h3><p>El garrafón de marca cuesta entre 2 y 3 veces más que el de purificadora.</p></div>
+        <svg class="flechas11a" viewBox="0 0 1600 960" aria-hidden="true">
+          <path class="fl" d="M944 263H975"/><path class="punta" d="M969 258l6 5-6 5"/>
+          <path class="fl" d="M1233 263H1264"/><path class="punta" d="M1258 258l6 5-6 5"/>
+          <path class="fl" d="M1402 357V388"/><path class="punta" d="M1397 382l5 6 5-6"/>
+          <path class="fl" d="M1272 477H1240"/><path class="punta" d="M1246 472l-6 5 6 5"/>
+          <path class="fl" d="M976 477H945"/><path class="punta" d="M951 472l-6 5 6 5"/>
+          <path class="fl chevron" d="M1096 588l11.5 12 11.5-12"/><path class="punta" d="M1107.5 600"/>
+        </svg>
+        <div class="purif11a" style="left:689px;top:638px">
+          <h3 class="t-h3">Purificadoras</h3>
+          <div class="datos11a">
+            <p class="dato11a"><b class="n828">828</b><span>purificadoras en Neza</span></p>
+            <p class="dato11a"><b class="n83">8.3</b><span>por 10 mil hab.</span></p>
+            <p class="dato11a"><b>$20 a $30</b><span>precio de garrafón de 20&nbsp;L</span></p>
+          </div>
+        </div>
+        <p class="t-coordenada abs fuente11a" style="top:846px"><b>Fuentes:</b> CONAGUA, acuíferos 0901 y 1507 (corte 30/12/2022); INEGI, DENUE 05/2026, ENIGH 2024 y Encuesta Intercensal 2025; Rivera Mendoza (2020, CIDE); ODAPAS y prensa local (2025–2026); levantamiento propio de precios. <b>Nota:</b> el 44&nbsp;% sale de 104 viviendas de Neza en la ENIGH 2024 (intervalo de confianza: 25–63&nbsp;%); no es representativo a nivel municipal y se usa solo como referencia.</p>
+      </div>
+    </div>
+    <div id="p11" class="capa-p11" aria-label="Todo en el mismo lugar: mapa con capas de purificadoras, lago, hundimientos, acuíferos y captación de lluvia">
+      <div class="frame" data-frame>
+        <h2 class="t-display tinta abs titulo11" style="top:96px">Todo en el mismo lugar</h2>
+        <p class="t-lead tinta abs lead11" style="top:198px;width:464px">Neza se construyó sobre un lago que se secó. Hoy el agua llega a ratos, se guarda en tinacos y cisternas, y para tomar se compra garrafón.</p>
+        <p class="t-small media abs instruccion11" style="top:320px;width:464px">Prende y apaga las capas para ver dónde coinciden: el lago que se secó, el suelo que se hunde, los acuíferos en déficit, las purificadoras, su densidad por zona y la captación de lluvia del otro lado del límite. Compara Neza con otro municipio desde el menú de abajo.</p>
+        <div class="capas11 abs" role="group" aria-label="Capas del mapa">
+          <p class="t-eyebrow media">Capas</p>
+          <div class="fila11"><button role="switch" aria-checked="false" data-capa="purificadoras" aria-label="Purificadoras"></button>
+            <div><p class="nom">Purificadoras</p><p class="sub">Un punto por negocio · DENUE 2026</p></div>
+            <span class="rampa"><i class="punto"></i><i class="punto"></i><i class="punto"></i></span></div>
+          <div class="fila11"><button role="switch" aria-checked="false" data-capa="lago" aria-label="Lago"></button>
+            <div><p class="nom">Lago</p><p class="sub">Extensión hacia 1519</p></div>
+            <span class="rampa"><i style="background:rgba(91,143,214,.4);width:24px"></i></span></div>
+          <div class="fila11"><button role="switch" aria-checked="false" data-capa="hundimientos" aria-label="Hundimientos"></button>
+            <div><p class="nom">Hundimientos</p><p class="sub">10 · 20 · 30+ cm/año · INEGI 2022</p><p class="nota-capa">Solo dentro de la zona punteada que estudió INEGI: fuera de ella no hay medición, no ausencia de hundimiento.</p></div>
+            <span class="rampa"><i style="background:#a3abb6"></i><i style="background:#737c89"></i><i style="background:#454c57"></i></span></div>
+          <div class="fila11"><button role="switch" aria-checked="false" data-capa="acuiferos" aria-label="Acuíferos y déficit"></button>
+            <div><p class="nom">Acuíferos y déficit</p><p class="sub">Balance 2023 · CONAGUA</p></div>
+            <span class="rampa"><i style="background:#a9c4ea"></i><i style="background:#bcc3cc"></i><i style="background:#949ca8"></i><i style="background:#68707c"></i></span></div>
+          <div class="fila11"><button role="switch" aria-checked="false" data-capa="scall" aria-label="Captación de lluvia"></button>
+            <div><p class="nom">Captación de lluvia</p><p class="sub">Densidad de SCALL · SEDEMA 2019–2024</p></div>
+            <span class="rampa"><i style="background:#6f81c3"></i><i style="background:#445cb4"></i><i style="background:#1836a5"></i></span></div>
+          <div class="fila11"><button role="switch" aria-checked="false" data-capa="bivariado" aria-label="Densidad y purificadoras"></button>
+            <div><p class="nom">Densidad y purificadoras</p><p class="sub">Bivariado por AGEB, como en la 02f</p></div>
+            <span class="rampa biv11"><i style="background:#c99a43"></i><i style="background:#a76c2c"></i><i style="background:#9b2219"></i><i style="background:#e0c598"></i><i style="background:#cdb8bb"></i><i style="background:#71498d"></i><i style="background:#eceff3"></i><i style="background:#b7bfdb"></i><i style="background:#315db8"></i></span></div>
+        </div>
+        <label class="comp11 abs"><span class="t-eyebrow media">Comparar Neza con</span><select aria-label="Municipio para comparar con Neza"><option value="">Ningún municipio</option></select></label>
+        <div class="mapbox11">
+          <svg class="mapa11" viewBox="0 0 880 800" role="img" aria-label="Mapa de la ZMVM con Neza resaltado"></svg>
+          <div class="zoomui11" role="group" aria-label="Encuadre del mapa">
+            <button type="button" data-z="in" aria-label="Acercar">+</button><button type="button" data-z="out" aria-label="Alejar">−</button><button type="button" data-z="neza">Neza</button><button type="button" data-z="zmvm">ZMVM</button>
+          </div>
+          <p class="escala11" aria-hidden="true"><i></i><span class="t-coordenada">5 km</span></p>
+        </div>
+        <p class="t-coordenada media abs fuente11" style="top:812px;width:464px">Fuentes: INEGI, DENUE 05/2026 (purificadoras) y <i>Distribución espacial y magnitud de la subsidencia en la Ciudad de México en 2022</i> (Sentinel-1, nov. 2021 – mar. 2023); extensión del lago hacia 1519 (CentroGeo/CONACYT e IPDP, 2017); CONAGUA, disponibilidad de acuíferos (DOF 09/11/2023); SEDEMA CDMX, Sistemas de Captación de Agua de Lluvia 2019–2024 (Datos Abiertos CDMX). Bivariado: INEGI, Censo 2020 por AGEB y DENUE 05/2026. <b>Nota:</b> los hundimientos solo se midieron dentro de la zona punteada que estudió INEGI; fuera de ella no hay medición, no ausencia de hundimiento.</p>
+                <div class="ley11biv" aria-label="Leyenda del bivariado: densidad de población (filas) por purificadoras por 10 mil habitantes (columnas)">
+          <div class="ley11biv-caja" role="group" aria-label="Filtrar el bivariado por clase"><button type="button" data-c="31" style="left:36px;top:14px" aria-pressed="false" aria-label="Mostrar solo AGEB con densidad alta y sin purificadoras"></button><button type="button" data-c="32" style="left:62px;top:14px" aria-pressed="false" aria-label="Mostrar solo AGEB con densidad alta y menos de 5.3 purificadoras por 10 mil hab."></button><button type="button" data-c="33" style="left:88px;top:14px" aria-pressed="false" aria-label="Mostrar solo AGEB con densidad alta y 5.3 o más purificadoras por 10 mil hab."></button><button type="button" data-c="21" style="left:36px;top:40px" aria-pressed="false" aria-label="Mostrar solo AGEB con densidad media y sin purificadoras"></button><button type="button" data-c="22" style="left:62px;top:40px" aria-pressed="false" aria-label="Mostrar solo AGEB con densidad media y menos de 5.3 purificadoras por 10 mil hab."></button><button type="button" data-c="23" style="left:88px;top:40px" aria-pressed="false" aria-label="Mostrar solo AGEB con densidad media y 5.3 o más purificadoras por 10 mil hab."></button><button type="button" data-c="11" style="left:36px;top:66px" aria-pressed="false" aria-label="Mostrar solo AGEB con densidad baja y sin purificadoras"></button><button type="button" data-c="12" style="left:62px;top:66px" aria-pressed="false" aria-label="Mostrar solo AGEB con densidad baja y menos de 5.3 purificadoras por 10 mil hab."></button><button type="button" data-c="13" style="left:88px;top:66px" aria-pressed="false" aria-label="Mostrar solo AGEB con densidad baja y 5.3 o más purificadoras por 10 mil hab."></button></div>
+          <p class="t-caption media ley11biv-x">Purificadoras por cada 10 mil hab. →</p>
+          <p class="t-caption media ley11biv-y">Densidad →</p>
+          <p class="t-caption media ley11biv-nota">Clic en un recuadro para ver solo esa clase; otro clic, todas.</p>
+        </div>
+        <div class="tip" id="tip11" role="tooltip"></div>
+      </div>
+    </div>
+    <div id="p11c" class="capa-p11c" aria-label="Cierre">
+      <div class="frame" data-frame>
+        <div class="fondo08" aria-hidden="true"><i class="e1"></i><i class="e2"></i><i class="e3"></i><i class="e4"></i><i class="e5"></i><i class="e6"></i></div>
+        <h2 class="frase11c">No se trata de dejar el garrafón,<br>sino de no dejar de verlo.</h2>
+        <p class="bajada11c">Detrás de cada garrafón hay un suelo que se hunde, acuíferos sobreexplotados y agua que llega a ratos.</p>
+        <button type="button" class="volver11c">Volver al inicio <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13V3M3.5 7.5 8 3l4.5 4.5" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="pie11c">
+          <p class="creditos11c">Huellas de la escasez · Carlos Arriaga<br>Especialidad en Visualización de Datos · CENTRO · Diciembre 2026</p>
+          <p class="fuentes11c">Fuentes: INEGI · CONAGUA · SEDEMA CDMX · ODAPAS</p>
+        </div>
+      </div>
+    </div>
+</section>
+
+<!-- Librerías -->
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/d3-tile@1.0.0/dist/d3-tile.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<!-- Datos (como .js para que funcione abriendo el archivo con doble clic, sin servidor) -->
+<script src="js/config.js"></script>
+<script src="data/p01.js"></script>
+<script src="js/p00.js"></script>
+<script src="data/textura_hex.js"></script>
+<script src="js/p02.js"></script>
+<script src="data/p02f.js"></script>
+<script src="js/p02f.js"></script>
+<script src="data/p03.js"></script>
+<script src="js/p03.js"></script>
+<script src="data/p05.js"></script>
+<script src="js/p05.js"></script>
+<script src="data/p06.js"></script>
+<script src="data/p06a.js"></script>
+<script src="js/p06.js"></script>
+<script src="data/p06b.js"></script>
+<script src="js/p06b.js"></script>
+<script src="data/p08.js"></script>
+<script src="js/p08.js"></script>
+<script src="data/p10.js"></script>
+<script src="js/p10.js"></script>
+<script src="js/p11a.js"></script>
+<script src="data/p11.js"></script>
+<script src="js/p11.js"></script>
+<script src="js/p11c.js"></script>
+<script src="js/mapillary.js"></script>
+<script src="js/p01.js"></script>
+<script src="js/indice.js"></script>
+</body>
+</html>

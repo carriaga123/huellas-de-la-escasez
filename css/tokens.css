@@ -1,0 +1,56 @@
+/* ============================================================
+   Tokens de "Huellas de la escasez" — copiados 1:1 de Figma
+   (colecciones "Huellas · Color" y "Huellas · Espacio y forma",
+   y estilos de texto locales). Si cambias algo en Figma, cámbialo aquí
+   con el mismo nombre: --grupo-nombre  ←→  grupo/nombre
+   ============================================================ */
+:root{
+  /* fondo */
+  --fondo-superficie:#f5f7fa; --fondo-elevada:#ffffff; --fondo-hundida:#eceff3; --fondo-fuerte:#0b2f6b;
+  /* texto */
+  --texto-tinta:#1b2430; --texto-tinta-media:#556070; --texto-sobre-fuerte:#ffffff;
+  /* dato */
+  --dato-principal:#1f5fbf; --dato-halo:#ffffff; --dato-contraste:#737c89;
+  /* línea */
+  --linea-suave:#d5dbe3; --linea-fuerte:#7a8494;
+  /* rampas */
+  --hundimiento-1:#eef0f3; --hundimiento-2:#cfd4db; --hundimiento-3:#a3abb6; --hundimiento-4:#737c89; --hundimiento-5:#454c57;
+  --densidad-1:#e6eef9; --densidad-2:#a9c4ea; --densidad-3:#5b8fd6; --densidad-4:#1f5fbf; --densidad-5:#0b2f6b;
+  /* intensidad: purificadoras por hexágono de 500 m (azul clarito → naranjas → rojos). 1 es alias, igual que en Figma */
+  --intensidad-1:var(--densidad-2); --intensidad-2:#f0b77a; --intensidad-3:#e07a2a; --intensidad-4:#c8442b; --intensidad-5:#8e1b1b;
+  /* categorías y mapa */
+  --categoria-scall:#d29b2e; --categoria-pipa:#5e3f22;
+  --mapa-tierra:#eef0f3; --mapa-lago:#c9d7e6; --mapa-limite:#556070;
+  /* espacio y forma */
+  --espacio-1:4px; --espacio-2:8px; --espacio-3:12px; --espacio-4:16px; --espacio-6:24px; --espacio-8:32px; --espacio-12:48px; --espacio-16:64px;
+  --radio-0:0; --radio-1:2px; --radio-2:8px; --radio-pildora:999px;
+  /* trazos del mapa (px en el lienzo de 1600×960; equivalen a los estilos ds_ de QGIS) */
+  --trazo-limite:1px;      /* municipios */
+  --trazo-neza:1.5px;      /* contorno de Neza */
+  --trazo-marca:1.5px;     /* esquineros */
+  --trazo-codo:1px;        /* líneas de anotación */
+  /* mapa base (MapTiler): opacidad para que no compita con los datos */
+  --mapa-base-opacidad:.55;
+}
+
+/* ---------- Estilos de texto (mismo nombre que en Figma) ---------- */
+.t-display  {font:700 56px/58px 'Archivo Narrow','Archivo',sans-serif;letter-spacing:-.01em}
+.t-h1       {font:700 40px/44px 'Archivo Narrow','Archivo',sans-serif}
+.t-h2       {font:600 28px/32px 'Archivo Narrow','Archivo',sans-serif}
+.t-h3       {font:600 20px/26px 'Archivo Narrow','Archivo',sans-serif}
+.t-lead     {font:400 19px/30px 'Archivo',system-ui,sans-serif}
+.t-body     {font:400 16px/26px 'Archivo',system-ui,sans-serif}
+.t-small    {font:400 14px/21px 'Archivo',system-ui,sans-serif}
+.t-leyenda-cifra{font:700 14px/21px 'Archivo',system-ui,sans-serif;color:var(--dato-principal)}
+.t-caption  {font:500 12px/16px 'Archivo',system-ui,sans-serif}
+.t-destacado{font:400 32px/44px 'Archivo',system-ui,sans-serif}
+.t-cifra-xxl{font:400 128px/112px 'Archivo Black','Archivo',sans-serif;letter-spacing:-.02em}
+.t-cifra-xl {font:400 96px/96px 'Archivo Black','Archivo',sans-serif;letter-spacing:-.02em}
+.t-cifra-l  {font:400 64px/66px 'Archivo Black','Archivo',sans-serif;letter-spacing:-.02em}
+.t-cifra-m  {font:400 36px/40px 'Archivo Black','Archivo',sans-serif;letter-spacing:-.02em}
+.t-eyebrow  {font:500 12px/16px 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase}
+.t-coordenada{font:400 11px/14px 'IBM Plex Mono',ui-monospace,monospace}
+.t-etiqueta-mapa{font:600 12px/14px 'Archivo Narrow','Archivo',sans-serif;letter-spacing:.04em;text-transform:uppercase}
+.t-portada-titulo{font:700 148px/136px 'Archivo Narrow','Archivo',sans-serif;letter-spacing:-.01em}
+.t-portada-subtitulo{font:400 24px/34px 'Archivo',system-ui,sans-serif}
+.t-portada-eyebrow{font:500 13px/16px 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase}
