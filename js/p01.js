@@ -451,11 +451,3 @@ tl.eventCallback('onUpdate', () => {                                // controles
 
 if (matchMedia('(prefers-reduced-motion: reduce)').matches) { tl.scrollTrigger.kill(); tl.progress(1); nav(true); }
 
-/* ---------- Comparar con Figma: tecla R = encima al 50 %, Shift+R = diferencia (lo que coincide se ve negro) ---------- */
-const ref = document.getElementById('ref');
-ref.addEventListener('error', () => ref.remove());
-addEventListener('keydown', e => {
-  if (e.key.toLowerCase() !== 'r' || e.metaKey || e.ctrlKey || !document.body.contains(ref)) return;
-  if (ref.hidden) { ref.hidden = false; ref.style.mixBlendMode = e.shiftKey ? 'difference' : 'normal'; ref.style.opacity = e.shiftKey ? 1 : .5; }
-  else ref.hidden = true;
-});
