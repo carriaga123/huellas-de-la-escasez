@@ -67,8 +67,6 @@ html,body{margin:0;color:var(--texto-tinta);font-family:'Archivo',system-ui,sans
 .tip-num{font:400 20px/24px 'Archivo Black','Archivo',sans-serif;color:var(--dato-principal);margin-right:4px}
 .tip small{display:block;font:400 11px/14px 'IBM Plex Mono',monospace;color:var(--texto-tinta-media)}
 
-/* Referencia de Figma encima (tecla R). Exporta el frame como PNG 1x a ref/p01.png */
-.ref{position:absolute;inset:0;width:1600px;height:960px;opacity:.5;pointer-events:none;z-index:10;mix-blend-mode:difference}
 
 /* Leyenda de la malla hexagonal */
 .leyenda{position:absolute;left:12px;top:12px;background:rgba(236,239,243,.92);padding:8px 10px;border-radius:var(--radio-2);opacity:0;pointer-events:none}
